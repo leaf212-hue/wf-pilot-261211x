@@ -33,12 +33,21 @@
       border: 1px solid rgba(255,255,255,0.35);
     }
 
-    /* 검색창 */
+    /* 검색창 래퍼 (검색 버튼 포함) */
+    .search-wrap {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
     .search-box {
-      width: 100%; padding: 13px 16px; font-size: 1rem; border: 2px solid #0369a1;
-      border-radius: 12px; margin-bottom: 10px; outline: none; background: #fff;
+      flex: 1; padding: 13px 16px; font-size: 1rem; border: 2px solid #0369a1;
+      border-radius: 12px; outline: none; background: #fff;
       box-shadow: 0 2px 6px rgba(3, 105, 161, 0.08);
     }
+    .search-btn {
+      padding: 0 18px; background: #0369a1; color: #fff; border: none;
+      border-radius: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+    .search-btn:active { background: #1e3a8a; }
 
     /* 층 선택 탭 */
     .floor-tabs {
@@ -55,6 +64,7 @@
     .plan-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      scroll-margin-top: 10px;
     }
     .plan-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -118,13 +128,24 @@
     <a href="https://ch.cauhs.or.kr/home/introduce/floor2dPop.do" target="_blank" class="map-link-btn">📐 원본 배치도</a>
   </div>
 
-  <input type="text" id="search-input" class="search-box" placeholder="진료과, 검사실, 용무 검색 (예: 진단서, 증명서, 의무기록 사본발급, 신장내과, 채혈...)" oninput="onSearch()" />
+  <div class="search-wrap">
+    <input
+      type="search"
+      id="search-input"
+      class="search-box"
+      enterkeyhint="search"
+      placeholder="진료과, 검사실, 용무 입력 후 엔터 (예: 진단서, 사본발급, 신장내과, 하늘정원)"
+      oninput="onSearch()"
+      onkeydown="handleKeyDown(event)"
+    />
+    <button type="button" class="search-btn" onclick="submitSearch()">검색</button>
+  </div>
 
   <!-- 층 선택 탭 -->
   <div class="floor-tabs" id="floor-tabs"></div>
 
   <!-- 도면 표시 카드 -->
-  <div class="plan-card">
+  <div class="plan-card" id="plan-card">
     <div class="plan-header">
       <span class="plan-title" id="plan-title">중앙관 1층 (1F) 평면도</span>
       <span class="plan-badge j" id="plan-badge">중앙관 · 정문 로비층</span>
@@ -157,7 +178,6 @@
           <rect x="55" y="185" width="76" height="22" rx="4" fill="#0f766e"/>
           <text x="93" y="200" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">◀ 다정관 방향</text>
 
-          <!-- 상단 좌측: 영상의학과 / CT / 일반촬영 / 투시조영 -->
           <rect x="120" y="75" width="90" height="85" fill="#e2e8f0" stroke="#fff"/><text x="165" y="120" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">영상의학과</text>
           <rect x="210" y="75" width="150" height="28" fill="#e2e8f0" stroke="#fff"/><text x="285" y="93" text-anchor="middle" font-size="10" fill="#334155">투시조영</text>
           <rect x="210" y="103" width="42" height="35" fill="#e2e8f0" stroke="#fff"/><text x="231" y="124" text-anchor="middle" font-size="10" fill="#334155">CT실2</text>
@@ -165,7 +185,6 @@
           <rect x="294" y="103" width="66" height="35" fill="#e2e8f0" stroke="#fff"/><text x="327" y="124" text-anchor="middle" font-size="10" fill="#334155">일반촬영</text>
           <rect x="175" y="150" width="35" height="45" fill="#e2e8f0" stroke="#fff"/><text x="192" y="176" text-anchor="middle" font-size="10" fill="#334155">MRI</text>
 
-          <!-- 중앙 섬 구역 -->
           <rect x="220" y="165" width="38" height="35" fill="#e2e8f0" stroke="#fff"/><text x="239" y="186" text-anchor="middle" font-size="9" fill="#334155">CT처치</text>
           <rect x="258" y="155" width="46" height="45" fill="#e2e8f0" stroke="#fff"/><text x="281" y="181" text-anchor="middle" font-size="10" fill="#334155">초음파실</text>
           <rect x="220" y="200" width="112" height="28" fill="#dbeafe" stroke="#93c5fd"/><text x="276" y="218" text-anchor="middle" font-size="10.5" fill="#1e3a8a" font-weight="bold">원무팀 · 접수·수납</text>
@@ -174,39 +193,32 @@
           <circle cx="342" cy="196" r="9" fill="#e11d48"/><text x="342" y="200" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">F</text>
           <text x="362" y="200" font-size="10" fill="#475569" font-weight="bold">구역</text>
 
-          <!-- 사본발급 / 고객지원센터 / 가정간호 / 은행 -->
           <rect x="395" y="215" width="82" height="38" fill="#fef3c7" stroke="#f59e0b"/><text x="436" y="231" text-anchor="middle" font-size="9.5" fill="#92400e" font-weight="bold">의무기록사본발급</text>
           <text x="436" y="244" text-anchor="middle" font-size="9" fill="#92400e">영상CD·고객지원</text>
           <rect x="482" y="205" width="48" height="34" fill="#e2e8f0" stroke="#fff"/><text x="506" y="225" text-anchor="middle" font-size="9" fill="#334155">가정간호</text>
           <rect x="530" y="190" width="38" height="22" fill="#e2e8f0" stroke="#fff"/><text x="549" y="205" text-anchor="middle" font-size="9" fill="#334155">은행</text>
 
-          <!-- 응급의료센터 -->
           <rect x="420" y="55" width="145" height="95" fill="#fee2e2" stroke="#fca5a5"/><text x="492" y="102" text-anchor="middle" font-size="12" fill="#991b1b" font-weight="bold">응급의료센터</text>
           <rect x="380" y="55" width="40" height="80" fill="#e2e8f0" stroke="#fff"/><text x="400" y="95" text-anchor="middle" font-size="9" fill="#334155">응급CT</text>
 
-          <!-- 하단 D구역 -->
           <rect x="170" y="268" width="45" height="34" fill="#e2e8f0" stroke="#fff"/><text x="192" y="288" text-anchor="middle" font-size="9" fill="#334155">류마티스</text>
           <rect x="170" y="302" width="45" height="22" fill="#e2e8f0" stroke="#fff"/><text x="192" y="316" text-anchor="middle" font-size="9" fill="#334155">가정의학</text>
           <rect x="170" y="324" width="85" height="22" fill="#e2e8f0" stroke="#fff"/><text x="212" y="339" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">정형외과</text>
           <rect x="215" y="268" width="40" height="56" fill="#e2e8f0" stroke="#fff"/>
 
-          <!-- 하단 C구역 -->
           <rect x="262" y="285" width="46" height="32" fill="#e2e8f0" stroke="#fff"/><text x="285" y="304" text-anchor="middle" font-size="9" fill="#334155" font-weight="bold">외래채혈</text>
           <rect x="262" y="317" width="46" height="29" fill="#e2e8f0" stroke="#fff"/><text x="285" y="335" text-anchor="middle" font-size="9.5" fill="#334155">주사실</text>
           <rect x="308" y="285" width="38" height="32" fill="#e2e8f0" stroke="#fff"/><text x="327" y="304" text-anchor="middle" font-size="8.5" fill="#334155">당뇨교육</text>
           <rect x="308" y="317" width="38" height="29" fill="#e2e8f0" stroke="#fff"/><text x="327" y="335" text-anchor="middle" font-size="8" fill="#334155">입원안내</text>
 
-          <!-- 하단 B구역 -->
           <rect x="352" y="275" width="44" height="22" fill="#e2e8f0" stroke="#fff"/><text x="374" y="290" text-anchor="middle" font-size="8.5" fill="#334155">내분비내과</text>
           <rect x="352" y="297" width="44" height="26" fill="#e2e8f0" stroke="#fff"/><text x="374" y="313" text-anchor="middle" font-size="8" fill="#334155">흉부(심장)</text>
           <rect x="352" y="323" width="44" height="23" fill="#e2e8f0" stroke="#fff"/><text x="374" y="338" text-anchor="middle" font-size="8.5" fill="#334155">순환기내과</text>
           <rect x="396" y="275" width="58" height="52" fill="#e2e8f0" stroke="#fff"/><text x="425" y="304" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">소화기내과</text>
           <rect x="396" y="327" width="58" height="19" fill="#e2e8f0" stroke="#fff"/><text x="425" y="340" text-anchor="middle" font-size="7.5" fill="#334155">심장혈관검사</text>
 
-          <!-- 하단 A구역 -->
           <rect x="462" y="275" width="105" height="71" fill="#e2e8f0" stroke="#fff"/><text x="514" y="314" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">소화기내시경센터</text>
 
-          <!-- 하단 A/B/C/D 구역 라벨 -->
           <circle cx="205" cy="368" r="9" fill="#e11d48"/><text x="205" y="372" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">D</text><text x="224" y="372" font-size="10" fill="#475569">구역</text>
           <circle cx="295" cy="368" r="9" fill="#e11d48"/><text x="295" y="372" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">C</text><text x="314" y="372" font-size="10" fill="#475569">구역</text>
           <circle cx="395" cy="368" r="9" fill="#e11d48"/><text x="395" y="372" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">B</text><text x="414" y="372" font-size="10" fill="#475569">구역</text>
@@ -271,19 +283,43 @@
         </svg>
       `
     },
-    "J-4F5F": {
-      bldg: "j", title: "중앙관 4층(4F) · 5층(5F) 평면도", badge: "중앙관 4층 수술실·강당 / 5층 하늘정원",
-      defaultRoute: "중앙관 엘리베이터를 이용해 4층 또는 5층으로 이동하세요.",
+    "J-4F": {
+      bldg: "j", title: "중앙관 4층 (4F) 평면도", badge: "중앙관 4층 · 수술실 · 중환자실 · 송봉홀 · 대강의실",
+      defaultRoute: "중앙관 엘리베이터를 이용해 4층으로 이동하세요. (다정관 연결통로는 좌측에 위치합니다)",
       svg: `
         <svg viewBox="0 0 640 340" width="100%" style="display:block;">
           <path d="M120,55 H340 V38 H575 V315 H160 V240 H120 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="130" y="65" width="285" height="115" fill="#e2e8f0" stroke="#fff"/><text x="272" y="122" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">수술실 (4F) / 하늘정원 (5F 상부)</text>
-          <text x="325" y="172" text-anchor="middle" font-size="9" fill="#475569">수술 전 평가실 · 외래수술실</text>
+          <rect x="55" y="168" width="76" height="22" rx="4" fill="#0f766e"/>
+          <text x="93" y="183" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">◀ 다정관 방향</text>
+
+          <rect x="130" y="65" width="285" height="100" fill="#e2e8f0" stroke="#fff"/><text x="272" y="118" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">수술실</text>
+          <rect x="270" y="165" width="105" height="20" fill="#dbeafe" stroke="#93c5fd"/><text x="322" y="179" text-anchor="middle" font-size="9.5" fill="#1e3a8a" font-weight="bold">수술 전 평가실</text>
+          <rect x="378" y="165" width="44" height="20" fill="#e2e8f0" stroke="#fff"/><text x="400" y="179" text-anchor="middle" font-size="8.5" fill="#334155">외래수술</text>
+
           <rect x="475" y="110" width="92" height="65" fill="#e2e8f0" stroke="#fff"/><text x="521" y="146" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">외과계중환자실</text>
+          <rect x="435" y="218" width="100" height="22" fill="#fef3c7" stroke="#f59e0b"/><text x="485" y="233" text-anchor="middle" font-size="9" fill="#92400e" font-weight="bold">수술실·중환자 보호자대기실</text>
+
           <path d="M175,265 Q220,245 275,260 V300 Q220,315 175,295 Z" fill="#e2e8f0" stroke="#fff"/><text x="225" y="284" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">송봉홀</text>
           <rect x="335" y="250" width="45" height="35" fill="#e2e8f0" stroke="#fff"/><text x="357" y="271" text-anchor="middle" font-size="9.5" fill="#334155">세미나실</text>
           <rect x="472" y="250" width="95" height="58" fill="#e2e8f0" stroke="#fff"/><text x="519" y="283" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">대강의실</text>
-          <text x="480" y="242" text-anchor="middle" font-size="8.5" fill="#475569">보호자대기실</text>
+          <g id="beacon-layer"></g>
+        </svg>
+      `
+    },
+    "J-5F": {
+      bldg: "j", title: "중앙관 5층 (5F) 평면도", badge: "중앙관 5층 · 하늘정원 · 임시대피장소",
+      defaultRoute: "중앙관 엘리베이터를 이용해 5층으로 올라오시면 야외 휴게공간인 하늘정원이 있습니다.",
+      svg: `
+        <svg viewBox="0 0 640 340" width="100%" style="display:block;">
+          <path d="M120,65 H340 V42 H585 V310 H165 V235 H120 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <!-- 하늘정원 (중앙 야외 정원) -->
+          <rect x="205" y="110" width="180" height="82" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="295" y="155" text-anchor="middle" font-size="13" fill="#166534" font-weight="bold">🌿 하늘정원</text>
+          <!-- 임시대피장소 (우측 하단) -->
+          <rect x="475" y="232" width="105" height="72" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="527" y="272" text-anchor="middle" font-size="11" fill="#92400e" font-weight="bold">임시대피장소</text>
+          <!-- 구조 윤곽 -->
+          <path d="M175,260 Q220,242 275,256 V295 Q220,308 175,290 Z" fill="#e2e8f0" stroke="#fff"/>
           <g id="beacon-layer"></g>
         </svg>
       `
@@ -405,9 +441,8 @@
     }
   };
 
-  // 창구 구분 반영 부서 목록
   const departments = [
-    // 중앙관 1층: 접수·수납(진단서·증명서) vs 의무기록사본발급(차트·영상CD) 명확 분리
+    // 중앙관 1층
     {
       name: "원무팀 · 접수 · 수납 (진단서 · 증명서)",
       keywords: "원무팀 접수 수납 진단서 증명서 제증명 소견서 통원확인서 입퇴원확인서 영수증 계산서 세부내역서 입원수속 퇴원수속",
@@ -551,24 +586,38 @@
       route: "중앙관 3층 상단 우측 분만실·신생아실 및 신생아중환자실입니다."
     },
 
-    // 중앙관 4~5층
+    // 중앙관 4층 (독립 분리)
     {
-      name: "수술실 · 외래수술실 · 수술전평가실",
-      keywords: "수술실 외래수술실 수술전평가실 보호자대기실 외과계중환자실",
-      floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "상단 중앙", x: 272, y: 125,
-      route: "중앙관 엘리베이터를 이용해 4층 수술실 및 보호자대기실로 이동하세요."
+      name: "수술실 · 수술 전 평가실 · 외래수술실",
+      keywords: "수술실 수술 전 평가실 외래수술실 마취통증의학과",
+      floorKey: "J-4F", floorLabel: "중앙관 4층", zone: "4층 상단 중앙", x: 272, y: 120,
+      route: "중앙관 엘리베이터를 이용해 4층으로 올라오시면 수술실 및 수술 전 평가실이 위치합니다."
+    },
+    {
+      name: "외과계중환자실 · 보호자대기실",
+      keywords: "외과계중환자실 보호자대기실 중환자실",
+      floorKey: "J-4F", floorLabel: "중앙관 4층", zone: "4층 우측 중단", x: 521, y: 146,
+      route: "중앙관 4층 우측 구역에 외과계중환자실 및 수술실·중환자실 보호자대기실이 있습니다."
     },
     {
       name: "대강의실 · 송봉홀 · 세미나실",
-      keywords: "대강의실 송봉홀 세미나실 강당 학회 교육",
-      floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "하단 좌/우", x: 519, y: 283,
-      route: "중앙관 4층 하단 좌측에 송봉홀, 중앙에 세미나실, 우측에 대강의실이 위치합니다."
+      keywords: "대강의실 송봉홀 세미나실 강당 학회 교육 행사",
+      floorKey: "J-4F", floorLabel: "중앙관 4층", zone: "4층 하단 좌/우", x: 519, y: 280,
+      route: "중앙관 4층 하단 우측에 대강의실, 중앙에 세미나실, 좌측에 송봉홀이 위치합니다."
     },
+
+    // 중앙관 5층 (독립 분리)
     {
       name: "하늘정원 (5층)",
-      keywords: "하늘정원 정원 옥상 휴게 임시대피장소",
-      floorKey: "J-4F5F", floorLabel: "중앙관 5층", zone: "5층 중앙", x: 272, y: 110,
-      route: "중앙관 엘리베이터로 5층에 내리시면 하늘정원이 있습니다."
+      keywords: "하늘정원 정원 옥상 휴게 산책",
+      floorKey: "J-5F", floorLabel: "중앙관 5층", zone: "5층 중앙 야외", x: 295, y: 152,
+      route: "중앙관 엘리베이터를 이용해 5층에 내리시면 중앙 야외 휴게공간인 하늘정원이 있습니다."
+    },
+    {
+      name: "임시대피장소 (5층)",
+      keywords: "임시대피장소 대피장소 5층",
+      floorKey: "J-5F", floorLabel: "중앙관 5층", zone: "5층 우측 하단", x: 527, y: 268,
+      route: "중앙관 5층 우측 하단에 임시대피장소가 위치합니다."
     },
 
     // 중앙관 지하 1~2층
@@ -696,7 +745,8 @@
       { key: "J-1F", label: "중앙관 1F", cls: "j-tab" },
       { key: "J-2F", label: "중앙관 2F", cls: "j-tab" },
       { key: "J-3F", label: "중앙관 3F", cls: "j-tab" },
-      { key: "J-4F5F", label: "중앙관 4~5F", cls: "j-tab" },
+      { key: "J-4F", label: "중앙관 4F", cls: "j-tab" },
+      { key: "J-5F", label: "중앙관 5F", cls: "j-tab" },
       { key: "J-B1F", label: "중앙관 B1F", cls: "j-tab" },
       { key: "J-B2F", label: "중앙관 B2F", cls: "j-tab" },
       { key: "D-1F", label: "다정관 1F", cls: "d-tab" },
@@ -741,10 +791,19 @@
     renderTabs();
   }
 
+  function focusPlanView() {
+    const input = document.getElementById("search-input");
+    input.blur();
+    setTimeout(() => {
+      document.getElementById("plan-card").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }
+
   function selectDepartment(dept) {
     selectedDeptName = dept.name;
     switchFloor(dept.floorKey, dept);
     renderDeptList(getFilteredDepartments());
+    focusPlanView();
   }
 
   function getFilteredDepartments() {
@@ -790,6 +849,18 @@
     if (filtered.length > 0) {
       selectedDeptName = filtered[0].name;
       switchFloor(filtered[0].floorKey, filtered[0]);
+    }
+  }
+
+  function submitSearch() {
+    onSearch();
+    focusPlanView();
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      submitSearch();
     }
   }
 
