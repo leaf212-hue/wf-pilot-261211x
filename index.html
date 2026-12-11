@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>중앙관 · 다정관 층별 평면도 및 진료실 위치 안내</title>
+  <title>중앙대학교병원 층별 배치도(중앙관, 다정관)</title>
   <style>
     :root {
       --jungang: #1d4ed8;
@@ -33,7 +33,7 @@
       border: 1px solid rgba(255,255,255,0.35);
     }
 
-    /* 검색창 래퍼 (검색 버튼 포함) */
+    /* 검색 폼 래퍼 */
     .search-wrap {
       display: flex; gap: 6px; margin-bottom: 10px;
     }
@@ -65,6 +65,7 @@
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       scroll-margin-top: 10px;
+      outline: none;
     }
     .plan-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -122,30 +123,31 @@
 <div class="container">
   <div class="header">
     <div>
-      <h1>🏥 중앙관 · 다정관 도면 점등 위치 안내</h1>
+      <h1>🏥 중앙대학교병원 층별 배치도(중앙관, 다정관)</h1>
       <p>진료과나 시설을 검색·선택하면 해당 층 도면의 위치에 불빛이 켜집니다.</p>
     </div>
     <a href="https://ch.cauhs.or.kr/home/introduce/floor2dPop.do" target="_blank" class="map-link-btn">📐 원본 배치도</a>
   </div>
 
-  <div class="search-wrap">
+  <form class="search-wrap" action="javascript:void(0);" onsubmit="submitSearch(event)">
     <input
       type="search"
       id="search-input"
       class="search-box"
       enterkeyhint="search"
-      placeholder="진료과, 검사실, 용무 입력 후 엔터 (예: 진단서, 사본발급, 신장내과, 하늘정원)"
+      autocomplete="off"
+      placeholder="진료과·시설 입력 후 검색 버튼 클릭 (예: 진단서, 사본발급, 신장내과)"
       oninput="onSearch()"
       onkeydown="handleKeyDown(event)"
     />
-    <button type="button" class="search-btn" onclick="submitSearch()">검색</button>
-  </div>
+    <button type="submit" class="search-btn">검색</button>
+  </form>
 
   <!-- 층 선택 탭 -->
   <div class="floor-tabs" id="floor-tabs"></div>
 
   <!-- 도면 표시 카드 -->
-  <div class="plan-card" id="plan-card">
+  <div class="plan-card" id="plan-card" tabindex="-1">
     <div class="plan-header">
       <span class="plan-title" id="plan-title">중앙관 1층 (1F) 평면도</span>
       <span class="plan-badge j" id="plan-badge">중앙관 · 정문 로비층</span>
@@ -312,13 +314,10 @@
       svg: `
         <svg viewBox="0 0 640 340" width="100%" style="display:block;">
           <path d="M120,65 H340 V42 H585 V310 H165 V235 H120 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <!-- 하늘정원 (중앙 야외 정원) -->
           <rect x="205" y="110" width="180" height="82" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
           <text x="295" y="155" text-anchor="middle" font-size="13" fill="#166534" font-weight="bold">🌿 하늘정원</text>
-          <!-- 임시대피장소 (우측 하단) -->
           <rect x="475" y="232" width="105" height="72" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
           <text x="527" y="272" text-anchor="middle" font-size="11" fill="#92400e" font-weight="bold">임시대피장소</text>
-          <!-- 구조 윤곽 -->
           <path d="M175,260 Q220,242 275,256 V295 Q220,308 175,290 Z" fill="#e2e8f0" stroke="#fff"/>
           <g id="beacon-layer"></g>
         </svg>
@@ -442,7 +441,6 @@
   };
 
   const departments = [
-    // 중앙관 1층
     {
       name: "원무팀 · 접수 · 수납 (진단서 · 증명서)",
       keywords: "원무팀 접수 수납 진단서 증명서 제증명 소견서 통원확인서 입퇴원확인서 영수증 계산서 세부내역서 입원수속 퇴원수속",
@@ -515,8 +513,6 @@
       floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "정문 우측", x: 549, y: 201,
       route: "중앙관 정문 입구 바로 오른쪽에 위치합니다. (본 영업점 우리은행은 지하 1층)"
     },
-
-    // 중앙관 2층
     {
       name: "신경과 · 신경외과 · 뇌신경검사",
       keywords: "신경과 신경외과 뇌신경계검사실 신경계검사실 두통 어지럼증 뇌졸중",
@@ -553,8 +549,6 @@
       floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 우측", x: 525, y: 280,
       route: "중앙관 2층 하단 오른쪽 구역에 소아청소년과, 소아외과, 소아재활실, 영양교육실이 있습니다."
     },
-
-    // 중앙관 3층
     {
       name: "진단검사의학과 (3층)",
       keywords: "진단검사의학과 검사실 병리",
@@ -585,8 +579,6 @@
       floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "상단 우측", x: 527, y: 130,
       route: "중앙관 3층 상단 우측 분만실·신생아실 및 신생아중환자실입니다."
     },
-
-    // 중앙관 4층 (독립 분리)
     {
       name: "수술실 · 수술 전 평가실 · 외래수술실",
       keywords: "수술실 수술 전 평가실 외래수술실 마취통증의학과",
@@ -605,8 +597,6 @@
       floorKey: "J-4F", floorLabel: "중앙관 4층", zone: "4층 하단 좌/우", x: 519, y: 280,
       route: "중앙관 4층 하단 우측에 대강의실, 중앙에 세미나실, 좌측에 송봉홀이 위치합니다."
     },
-
-    // 중앙관 5층 (독립 분리)
     {
       name: "하늘정원 (5층)",
       keywords: "하늘정원 정원 옥상 휴게 산책",
@@ -619,8 +609,6 @@
       floorKey: "J-5F", floorLabel: "중앙관 5층", zone: "5층 우측 하단", x: 527, y: 268,
       route: "중앙관 5층 우측 하단에 임시대피장소가 위치합니다."
     },
-
-    // 중앙관 지하 1~2층
     {
       name: "비뇨의학과 · 쇄석기치료실",
       keywords: "비뇨의학과 비뇨기과 전립선 요로결석 쇄석기치료실",
@@ -669,8 +657,6 @@
       floorKey: "J-B2F", floorLabel: "중앙관 지하 2층", zone: "B2 중앙 상단", x: 380, y: 135,
       route: "중앙관 엘리베이터로 지하 2층(B2)에 내리시면 병리과와 방사선종양학과가 위치합니다."
     },
-
-    // 다정관 1층
     {
       name: "호흡기알레르기내과",
       keywords: "호흡기알레르기내과 호흡기내과 알레르기내과 천식 기침 폐렴",
@@ -683,8 +669,6 @@
       floorKey: "D-1F", floorLabel: "다정관 1층", zone: "다정관 1F 우측", x: 395, y: 165,
       route: "다정관 1층 호흡기알레르기내과 바로 옆 폐기능·알레르기검사실 및 결핵상담실입니다."
     },
-
-    // 다정관 2층
     {
       name: "신장내과",
       keywords: "신장내과 콩팥 신부전 투석 다학제통합진료실 장기이식센터",
@@ -715,8 +699,6 @@
       floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 좌측/하단", x: 180, y: 275,
       route: "다정관 2층 하단 좌측 MRI실·CT실, 상단 좌측 초음파실, 중앙 유방촬영실이 위치합니다."
     },
-
-    // 다정관 3층
     {
       name: "다정관 내시경실 · 회복실 (3층)",
       keywords: "다정관 내시경실 회복실 내시경준비실",
@@ -791,19 +773,28 @@
     renderTabs();
   }
 
-  function focusPlanView() {
+  function hideKeyboardAndScroll() {
     const input = document.getElementById("search-input");
+    const planCard = document.getElementById("plan-card");
+
+    input.setAttribute("readonly", "readonly");
     input.blur();
+    if (document.activeElement) {
+      document.activeElement.blur();
+    }
+    planCard.focus({ preventScroll: true });
+
     setTimeout(() => {
-      document.getElementById("plan-card").scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
+      input.removeAttribute("readonly");
+      planCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 150);
   }
 
   function selectDepartment(dept) {
     selectedDeptName = dept.name;
     switchFloor(dept.floorKey, dept);
     renderDeptList(getFilteredDepartments());
-    focusPlanView();
+    hideKeyboardAndScroll();
   }
 
   function getFilteredDepartments() {
@@ -852,13 +843,14 @@
     }
   }
 
-  function submitSearch() {
+  function submitSearch(e) {
+    if (e) e.preventDefault();
     onSearch();
-    focusPlanView();
+    hideKeyboardAndScroll();
   }
 
   function handleKeyDown(e) {
-    if (e.key === "Enter" && !e.isComposing) {
+    if (e.key === "Enter" || e.keyCode === 13) {
       e.preventDefault();
       submitSearch();
     }
