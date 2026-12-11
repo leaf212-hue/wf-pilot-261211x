@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>병원 진료실 및 시설 위치 안내 (중앙관 · 다정관)</title>
+  <title>중앙관 · 다정관 진료실 및 시설 위치 안내</title>
   <style>
     :root {
       --jungang: #1d4ed8;
@@ -15,16 +15,16 @@
       --text: #0f172a;
       --border: #cbd5e1;
     }
-    * { box-sizing: border-box; font-family: 'Pretendard', 'Malgun Gothic', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 680px; margin: 0 auto; }
+    .container { max-width: 720px; margin: 0 auto; }
     .header {
       background: linear-gradient(135deg, #1e3a8a, #0369a1); color: #fff;
       padding: 18px 20px; border-radius: 14px; margin-bottom: 14px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .header h1 { margin: 0 0 4px; font-size: 1.22rem; }
-    .header p { margin: 0; font-size: 0.88rem; opacity: 0.9; }
+    .header h1 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; }
+    .header p { margin: 0; font-size: 0.86rem; opacity: 0.92; }
     .map-link-btn {
       background: rgba(255,255,255,0.2); color: #fff; text-decoration: none;
       padding: 7px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
@@ -35,15 +35,15 @@
     /* 건물 시각적 약도 박스 */
     .visual-map-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
     .map-caption {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.86rem; color: #475569; margin-bottom: 8px; font-weight: 600;
+      font-size: 0.84rem; color: #475569; margin-bottom: 8px; font-weight: 700;
     }
     .route-banner {
-      background: #f1f5f9; border-radius: 8px; padding: 9px 12px; margin-top: 8px;
-      font-size: 0.88rem; color: #334155; font-weight: 600; text-align: center;
+      background: #f1f5f9; border-radius: 8px; padding: 10px 12px; margin-top: 8px;
+      font-size: 0.88rem; color: #334155; font-weight: 600; text-align: center; line-height: 1.45;
     }
     .route-banner.jungang { background: var(--jungang-bg); color: var(--jungang); border: 1px solid #bfdbfe; }
     .route-banner.dajeong { background: var(--dajeong-bg); color: var(--dajeong); border: 1px solid #99f6e4; }
@@ -55,14 +55,18 @@
     }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .tag {
-      background: #fff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 12px;
-      border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+      background: #fff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 11px;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .tag:hover { background: #0369a1; color: #fff; border-color: #0369a1; }
+    .tag.tag-dajeong { border-color: #99f6e4; color: #0f766e; background: #f0fdfa; }
+    .tag.tag-dajeong:hover { background: #0f766e; color: #fff; }
+    .tag.tag-jungang { border-color: #bfdbfe; color: #1d4ed8; background: #eff6ff; }
+    .tag.tag-jungang:hover { background: #1d4ed8; color: #fff; }
 
     /* 결과 카드 */
     .loc-card {
-      background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 10px;
+      background: #fff; border-radius: 12px; padding: 15px 16px; margin-bottom: 10px;
       border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
       cursor: pointer; transition: 0.15s;
     }
@@ -70,12 +74,12 @@
     .loc-card.active-jungang { border: 2px solid var(--jungang); background: #f8faff; }
     .loc-card.active-dajeong { border: 2px solid var(--dajeong); background: #f6fefa; }
     .loc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .loc-name { font-size: 1.08rem; font-weight: 800; color: #0f172a; }
-    .badge-bldg { font-weight: 800; padding: 4px 10px; border-radius: 8px; font-size: 0.86rem; }
+    .loc-name { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+    .badge-bldg { font-weight: 800; padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; white-space: nowrap; }
     .badge-jungang { background: var(--jungang-bg); color: var(--jungang); }
     .badge-dajeong { background: var(--dajeong-bg); color: var(--dajeong); }
-    .loc-route { font-size: 0.93rem; color: #334155; margin-bottom: 7px; line-height: 1.5; }
-    .loc-tip { font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 7px 10px; border-radius: 8px; border-left: 3px solid #94a3b8; }
+    .loc-items { font-size: 0.92rem; color: #1e293b; margin-bottom: 8px; line-height: 1.55; }
+    .loc-route { font-size: 0.88rem; color: #334155; background: #f8fafc; padding: 8px 10px; border-radius: 8px; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -83,96 +87,88 @@
   <div class="header">
     <div>
       <h1>🏥 중앙관 · 다정관 진료실 및 시설 안내</h1>
-      <p>진료과나 검사명을 검색하거나 카드를 누르면 건물 위치와 이동 동선이 표시됩니다.</p>
+      <p>찾으시는 진료과·검사실·편의시설을 검색하시면 건물 위치와 이동 동선을 안내합니다.</p>
     </div>
-    <a href="https://ch.cauhs.or.kr/home/introduce/floor2dPop.do" target="_blank" class="map-link-btn">📐 층별배치도 보기</a>
+    <a href="https://ch.cauhs.or.kr/home/introduce/floor2dPop.do" target="_blank" class="map-link-btn">📐 공식 층별배치도</a>
   </div>
 
   <!-- 시각적 건물 약도 (다정관 - 연결통로 - 중앙관) -->
   <div class="visual-map-card">
     <div class="map-caption">
-      <span>◀ 다정관 (후면·연결통로 이동)</span>
-      <span>중앙관 (정문 진입) ▶</span>
+      <span style="color:#0f766e;">◀ 다정관 (중앙관 관통 또는 뒤편 우회)</span>
+      <span style="color:#1d4ed8;">중앙관 (정문 입구) ▶</span>
     </div>
 
-    <svg viewBox="0 0 640 210" width="100%" style="display:block; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
-      <!-- 지면선 -->
-      <line x1="20" y1="175" x2="620" y2="175" stroke="#94a3b8" stroke-width="2" />
+    <svg viewBox="0 0 640 205" width="100%" style="display:block; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+      <line x1="20" y1="172" x2="620" y2="172" stroke="#94a3b8" stroke-width="2" />
 
-      <!-- 다정관 건물 (좌측 중층) -->
+      <!-- 다정관 건물 (좌측) -->
       <g id="svg-dajeong">
-        <rect x="65" y="65" width="115" height="110" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-        <!-- 창문 격자 -->
+        <rect x="60" y="62" width="118" height="110" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
         <g fill="#ffffff" opacity="0.85">
-          <rect x="78" y="78" width="18" height="12" rx="2"/><rect x="104" y="78" width="18" height="12" rx="2"/><rect x="130" y="78" width="18" height="12" rx="2"/><rect x="152" y="78" width="16" height="12" rx="2"/>
-          <rect x="78" y="98" width="18" height="12" rx="2"/><rect x="104" y="98" width="18" height="12" rx="2"/><rect x="130" y="98" width="18" height="12" rx="2"/><rect x="152" y="98" width="16" height="12" rx="2"/>
-          <rect x="78" y="118" width="18" height="12" rx="2"/><rect x="104" y="118" width="18" height="12" rx="2"/><rect x="130" y="118" width="18" height="12" rx="2"/><rect x="152" y="118" width="16" height="12" rx="2"/>
-          <rect x="78" y="138" width="18" height="12" rx="2"/><rect x="104" y="138" width="18" height="12" rx="2"/><rect x="130" y="138" width="18" height="12" rx="2"/><rect x="152" y="138" width="16" height="12" rx="2"/>
+          <rect x="74" y="75" width="18" height="12" rx="2"/><rect x="100" y="75" width="18" height="12" rx="2"/><rect x="126" y="75" width="18" height="12" rx="2"/><rect x="150" y="75" width="16" height="12" rx="2"/>
+          <rect x="74" y="95" width="18" height="12" rx="2"/><rect x="100" y="95" width="18" height="12" rx="2"/><rect x="126" y="95" width="18" height="12" rx="2"/><rect x="150" y="95" width="16" height="12" rx="2"/>
+          <rect x="74" y="115" width="18" height="12" rx="2"/><rect x="100" y="115" width="18" height="12" rx="2"/><rect x="126" y="115" width="18" height="12" rx="2"/><rect x="150" y="115" width="16" height="12" rx="2"/>
+          <rect x="74" y="135" width="18" height="12" rx="2"/><rect x="100" y="135" width="18" height="12" rx="2"/><rect x="126" y="135" width="18" height="12" rx="2"/><rect x="150" y="135" width="16" height="12" rx="2"/>
         </g>
-        <!-- 다정관 라벨 -->
-        <rect x="82" y="22" width="80" height="28" rx="6" fill="#475569" id="label-dajeong-bg" />
-        <text x="122" y="41" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">다정관</text>
-        <polygon points="116,50 128,50 122,57" fill="#475569" id="label-dajeong-tip" />
+        <rect x="79" y="20" width="80" height="28" rx="6" fill="#475569" id="label-dajeong-bg" />
+        <text x="119" y="39" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">다정관</text>
+        <polygon points="113,48 125,48 119,55" fill="#475569" id="label-dajeong-tip" />
       </g>
 
-      <!-- 중앙관-다정관 연결통로 (브릿지) -->
+      <!-- 연결통로 -->
       <g id="svg-bridge">
-        <rect x="180" y="105" width="75" height="70" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
-        <line x1="180" y1="125" x2="255" y2="125" stroke="#ffffff" stroke-width="2" />
-        <line x1="180" y1="145" x2="255" y2="145" stroke="#ffffff" stroke-width="2" />
-        <text x="217" y="97" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">연결통로</text>
+        <rect x="178" y="102" width="74" height="70" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+        <line x1="178" y1="122" x2="252" y2="122" stroke="#ffffff" stroke-width="2" />
+        <line x1="178" y1="142" x2="252" y2="142" stroke="#ffffff" stroke-width="2" />
+        <text x="215" y="94" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">연결통로</text>
       </g>
 
-      <!-- 중앙관 건물 (우측 저층 외래부 + 고층 병동타워) -->
+      <!-- 중앙관 건물 (우측) -->
       <g id="svg-jungang">
-        <!-- 저층부 -->
-        <rect x="255" y="100" width="275" height="75" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-        <!-- 고층 타워부 -->
-        <rect x="395" y="20" width="95" height="80" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-        <!-- 고층 창문 -->
+        <rect x="252" y="98" width="278" height="74" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+        <rect x="395" y="18" width="95" height="80" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
         <g fill="#ffffff" opacity="0.85">
-          <rect x="408" y="32" width="20" height="10" rx="2"/><rect x="434" y="32" width="20" height="10" rx="2"/><rect x="460" y="32" width="20" height="10" rx="2"/>
-          <rect x="408" y="48" width="20" height="10" rx="2"/><rect x="434" y="48" width="20" height="10" rx="2"/><rect x="460" y="48" width="20" height="10" rx="2"/>
-          <rect x="408" y="64" width="20" height="10" rx="2"/><rect x="434" y="64" width="20" height="10" rx="2"/><rect x="460" y="64" width="20" height="10" rx="2"/>
-          <rect x="408" y="80" width="20" height="10" rx="2"/><rect x="434" y="80" width="20" height="10" rx="2"/><rect x="460" y="80" width="20" height="10" rx="2"/>
-          <!-- 저층 창문 -->
-          <rect x="272" y="114" width="35" height="12" rx="2"/><rect x="318" y="114" width="35" height="12" rx="2"/><rect x="364" y="114" width="35" height="12" rx="2"/><rect x="410" y="114" width="35" height="12" rx="2"/><rect x="456" y="114" width="55" height="12" rx="2"/>
-          <rect x="272" y="134" width="35" height="12" rx="2"/><rect x="318" y="134" width="35" height="12" rx="2"/><rect x="364" y="134" width="35" height="12" rx="2"/><rect x="410" y="134" width="35" height="12" rx="2"/><rect x="456" y="134" width="55" height="12" rx="2"/>
+          <rect x="408" y="30" width="20" height="10" rx="2"/><rect x="434" y="30" width="20" height="10" rx="2"/><rect x="460" y="30" width="20" height="10" rx="2"/>
+          <rect x="408" y="46" width="20" height="10" rx="2"/><rect x="434" y="46" width="20" height="10" rx="2"/><rect x="460" y="46" width="20" height="10" rx="2"/>
+          <rect x="408" y="62" width="20" height="10" rx="2"/><rect x="434" y="62" width="20" height="10" rx="2"/><rect x="460" y="62" width="20" height="10" rx="2"/>
+          <rect x="408" y="78" width="20" height="10" rx="2"/><rect x="434" y="78" width="20" height="10" rx="2"/><rect x="460" y="78" width="20" height="10" rx="2"/>
+          <rect x="270" y="112" width="35" height="12" rx="2"/><rect x="316" y="112" width="35" height="12" rx="2"/><rect x="362" y="112" width="35" height="12" rx="2"/><rect x="408" y="112" width="35" height="12" rx="2"/><rect x="454" y="112" width="55" height="12" rx="2"/>
+          <rect x="270" y="132" width="35" height="12" rx="2"/><rect x="316" y="132" width="35" height="12" rx="2"/><rect x="362" y="132" width="35" height="12" rx="2"/><rect x="408" y="132" width="35" height="12" rx="2"/><rect x="454" y="132" width="55" height="12" rx="2"/>
         </g>
-        <!-- 중앙관 라벨 -->
-        <rect x="285" y="52" width="84" height="28" rx="6" fill="#475569" id="label-jungang-bg" />
-        <text x="327" y="71" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">중앙관</text>
-        <polygon points="321,80 333,80 327,87" fill="#475569" id="label-jungang-tip" />
+        <rect x="284" y="50" width="84" height="28" rx="6" fill="#475569" id="label-jungang-bg" />
+        <text x="326" y="69" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">중앙관</text>
+        <polygon points="320,78 332,78 326,85" fill="#475569" id="label-jungang-tip" />
       </g>
 
-      <!-- 정문 표기 (우측 하단) -->
+      <!-- 정문 표기 -->
       <g id="svg-entrance">
-        <rect x="536" y="147" width="76" height="28" rx="6" fill="#dc2626" />
-        <text x="574" y="166" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">🚪 정문 입구</text>
+        <rect x="536" y="144" width="76" height="28" rx="6" fill="#dc2626" />
+        <text x="574" y="163" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">🚪 정문 입구</text>
       </g>
 
-      <!-- 동선 화살표 (기본 숨김, 선택 시 활성화) -->
-      <path id="path-jungang" d="M 532 162 L 420 162" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="8,4" fill="none" opacity="0" />
-      <path id="path-dajeong" d="M 532 162 L 130 162" stroke="#0f766e" stroke-width="5" stroke-dasharray="8,4" fill="none" opacity="0" />
+      <!-- 동선 화살표 -->
+      <path id="path-jungang" d="M 532 159 L 415 159" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="8,4" fill="none" opacity="0" />
+      <path id="path-dajeong" d="M 532 159 L 125 159" stroke="#0f766e" stroke-width="5" stroke-dasharray="8,4" fill="none" opacity="0" />
     </svg>
 
     <div id="route-banner" class="route-banner">
-      아래 목록에서 찾으시는 진료과나 창구를 선택하시면 이동 경로가 표시됩니다.
+      아래 검색창에 진료과·검사명·시설명을 입력하거나 카드를 누르시면 이동 경로가 표시됩니다.
     </div>
   </div>
 
   <!-- 검색 입력 -->
-  <input type="text" id="search-input" class="search-box" placeholder="예: 원무, 사본발급, 채혈, CT, 내과, 외과, 다정관..." oninput="filterLocations()" />
+  <input type="text" id="search-input" class="search-box" placeholder="예: 소화기내과, 호흡기내과, 채혈, CT, MRI, 사본발급, 은행, 식당..." oninput="filterLocations()" />
 
-  <!-- 빠른 태그 -->
+  <!-- 빠른 필터 태그 -->
   <div class="tags">
-    <span class="tag" onclick="quickSearch('')">전체보기</span>
-    <span class="tag" onclick="quickSearch('중앙관')">중앙관 시설</span>
-    <span class="tag" onclick="quickSearch('다정관')">다정관 시설</span>
-    <span class="tag" onclick="quickSearch('원무')">원무·수납</span>
-    <span class="tag" onclick="quickSearch('사본')">의무기록 사본발급</span>
+    <span class="tag" onclick="quickSearch('')">전체 층별 보기</span>
+    <span class="tag tag-jungang" onclick="quickSearch('중앙관')">중앙관 전체</span>
+    <span class="tag tag-dajeong" onclick="quickSearch('다정관')">다정관 전체</span>
+    <span class="tag" onclick="quickSearch('사본발급')">사본발급·원무</span>
     <span class="tag" onclick="quickSearch('채혈')">채혈·검사</span>
-    <span class="tag" onclick="quickSearch('영상')">영상의학(CT/MRI)</span>
+    <span class="tag" onclick="quickSearch('CT')">CT·MRI·영상</span>
+    <span class="tag" onclick="quickSearch('식당')">식당·카페·은행</span>
   </div>
 
   <!-- 안내 카드 목록 -->
@@ -180,49 +176,76 @@
 </div>
 
 <script>
-  // ▼ 실제 병원 층수·진료과 배치에 맞게 building('jungang' 또는 'dajeong')과 안내 문구를 수정하세요
   const locations = [
     {
-      id: 1, building: "jungang", bldgLabel: "중앙관 1층",
-      name: "원무팀 (접수 · 수납 · 입퇴원)",
-      keywords: "중앙관 원무 접수 수납 입원 퇴원 계산서",
-      route: "중앙관 정문 출입구로 들어오신 직후 1층 중앙 로비 원무 창구",
-      tip: "정문에서 가장 가까운 구역입니다. 무인수납기도 1층 로비에 위치합니다."
+      id: "j-1f", building: "jungang", bldgLabel: "중앙관 1층 (1F)",
+      name: "중앙관 1층 — 내과계 진료 · 영상의학 · 원무 · 사본발급",
+      items: "소화기내과, 순환기내과, 내분비내과, 류마티스내과, 가정의학과, 심장혈관흉부외과(심장), 정형외과, 원무팀, 접수·수납, 입원생활안내, 고객지원센터, 회송상담, 영상CD발급·의무기록사본발급, 외래약국, 외래채혈/채뇨, 주사실, 소화기내시경센터, 영상의학과(CT실1·2, CT처치실, MRI, 일반촬영, 초음파실, 투시조영), 심장·혈관부정맥검사실, 당뇨병교육실, 결핵상담실, 가정간호센터, 응급의료센터(응급CT·응급촬영·음압격리실)",
+      keywords: "중앙관 1층 1F 소화기내과 순환기내과 내분비내과 류마티스내과 가정의학과 심장혈관흉부외과 정형외과 원무팀 접수 수납 입원생활안내 고객지원센터 회송상담 영상CD 사본발급 의무기록 외래약국 약국 외래채혈 채뇨 피검사 주사실 소화기내시경 내시경 영상의학과 CT MRI 일반촬영 엑스레이 초음파 투시조영 심장혈관부정맥 당뇨병교육실 결핵상담실 가정간호 응급실 응급의료센터",
+      route: "중앙관 정문 입구로 들어오신 후 1층 로비에서 바로 이용 가능합니다. (사본발급·원무팀·외래약국·채혈실·CT/MRI실 모두 1층 위치)"
     },
     {
-      id: 2, building: "jungang", bldgLabel: "중앙관 1층",
-      name: "의무기록 사본발급 · 제증명 창구",
-      keywords: "중앙관 사본발급 의무기록 진단서 소견서 제증명",
-      route: "중앙관 정문 진입 후 1층 원무 창구 우측 제증명·사본발급 전용 창구",
-      tip: "신분증 및 의료법상 구비서류(친족·대리인 동의서/위임장)를 지참해 주세요."
+      id: "j-2f", building: "jungang", bldgLabel: "중앙관 2층 (2F)",
+      name: "중앙관 2층 — 외과계 · 산부인과 · 소아 · 안과 · 이비인후과 · 신경과",
+      items: "외과, 신경외과, 성형외과, 산부인과, 부인암센터, 소아청소년과, 소아외과, 소아재활실, 신경과, 안과, 이비인후과, 재활의학과, 치과, 피부과, 척추센터, 통증클리닉, 국제진료센터, 로봇수술 상담실, 뇌신경계 검사실, 신경계검사실, 심장혈관검사실, 심전도실, 안과검사실, 영양교육실, 접수·수납, 응급중환자실",
+      keywords: "중앙관 2층 2F 외과 신경외과 성형외과 산부인과 부인암센터 소아청소년과 소아과 소아외과 소아재활실 신경과 안과 이비인후과 재활의학과 치과 피부과 척추센터 통증클리닉 국제진료센터 로봇수술 뇌신경계 심장혈관 심전도 안과검사 영양교육 접수 수납 응급중환자실",
+      route: "중앙관 정문 진입 → 1층 중앙 에스컬레이터 또는 엘리베이터를 타고 2층으로 이동하세요."
     },
     {
-      id: 3, building: "jungang", bldgLabel: "중앙관 2층",
-      name: "진단검사의학과 (채혈실 · 채뇨실)",
-      keywords: "중앙관 채혈 피검사 소변검사 혈액검사",
-      route: "중앙관 정문 진입 → 중앙 에스컬레이터 또는 엘리베이터 이용 후 2층 하차",
-      tip: "도착 즉시 채혈실 앞 접수기에서 등록번호 또는 바코드를 스캔해 번호표를 뽑아주세요."
+      id: "j-3f", building: "jungang", bldgLabel: "중앙관 3층 (3F)",
+      name: "중앙관 3층 — 심장혈관센터 · 인공신장 · 진단검사의학과 · 분만실",
+      items: "심장혈관·부정맥센터, 인공신장센터, 인터벤션센터, 일반검진센터, 진단검사의학과, 재활치료실, 로봇수술재활치료실, 근전도실, 분만실·신생아실, 신생아중환자실, 무균병동, 차폐병동",
+      keywords: "중앙관 3층 3F 심장혈관 부정맥센터 인공신장센터 투석 인터벤션센터 일반검진센터 진단검사의학과 재활치료실 로봇수술재활 근전도실 분만실 신생아실 신생아중환자실 무균병동 차폐병동",
+      route: "중앙관 정문 진입 → 중앙 엘리베이터를 이용해 3층으로 이동하세요."
     },
     {
-      id: 4, building: "jungang", bldgLabel: "중앙관 지하 1층",
-      name: "영상의학과 (일반촬영 · CT · MRI · 초음파)",
-      keywords: "중앙관 영상 엑스레이 X-ray CT MRI 초음파",
-      route: "중앙관 정문 진입 → 중앙 엘리베이터 이용 후 지하 1층(B1) 영상의학과 접수처",
-      tip: "조영제 검사 및 MRI 예약 환자는 검사 시간 30분 전까지 도착해 주세요."
+      id: "j-4f", building: "jungang", bldgLabel: "중앙관 4층 (4F)",
+      name: "중앙관 4층 — 수술실 · 중환자실 · 대강의실(송봉홀)",
+      items: "수술실, 외래수술실, 수술 전 평가실, 수술실·중환자실·보호자대기실, 외과계중환자실, 대강의실, 세미나실, 송봉홀",
+      keywords: "중앙관 4층 4F 수술실 외래수술실 수술전평가실 보호자대기실 중환자실 외과계중환자실 대강의실 세미나실 송봉홀",
+      route: "중앙관 정문 진입 → 중앙 엘리베이터를 이용해 4층으로 이동하세요."
     },
     {
-      id: 5, building: "dajeong", bldgLabel: "다정관 1~2층",
-      name: "다정관 외래 진료실 및 전문센터",
-      keywords: "다정관 외래 진료실 센터",
-      route: "① 중앙관 정문으로 들어가 1층·2층 내부 연결통로를 관통하여 다정관 이동 ② 또는 중앙관 건물 뒤편 외부 보행로로 우회 진입",
-      tip: "비·눈이 오거나 휠체어를 이용하시는 경우 중앙관 내부 연결통로 이동이 가장 안전합니다."
+      id: "j-5f", building: "jungang", bldgLabel: "중앙관 5층 (5F)",
+      name: "중앙관 5층 — 하늘정원 · 임시대피장소",
+      items: "하늘정원, 임시대피장소",
+      keywords: "중앙관 5층 5F 하늘정원 정원 휴게 임시대피장소",
+      route: "중앙관 정문 진입 → 중앙 엘리베이터를 이용해 5층으로 이동하세요."
     },
     {
-      id: 6, building: "dajeong", bldgLabel: "다정관 3층",
-      name: "다정관 특수검사실 · 기능검사실",
-      keywords: "다정관 검사실 기능검사 내시경 심전도",
-      route: "중앙관 정문 진입 → 연결통로를 통해 다정관 진입 후 다정관 전용 엘리베이터로 3층 이동",
-      tip: "중앙관 엘리베이터가 아닌 다정관 내부 엘리베이터를 이용하셔야 바로 연결됩니다."
+      id: "j-b1f", building: "jungang", bldgLabel: "중앙관 지하 1층 (B1F)",
+      name: "중앙관 지하 1층 — 비뇨의학과 · 정신건강의학과 · 핵의학과 · 식당가·편의시설",
+      items: "비뇨의학과, 쇄석기치료실, 정신건강의학과, 핵의학과, 병동·야간약국, 우리은행, 편의점(세븐일레븐), 의료기상사, 용담(꽃집), 장례식장, 방재센터, 주차장 / [식당·카페] 구름산추어탕, 나라비우동, 던킨도너츠, 소담한식당, 영스낵, 와이커피로스터스, 죽이야기, 카페인, 큰솥설렁탕, 직원식당",
+      keywords: "중앙관 지하1층 B1F 비뇨의학과 쇄석기 정신건강의학과 정신과 핵의학과 야간약국 병동약국 우리은행 은행 ATM 편의점 세븐일레븐 의료기상사 꽃집 용담 장례식장 주차장 식당 밥집 구름산추어탕 나라비우동 던킨도너츠 소담한식당 영스낵 와이커피로스터스 커피 카페 죽이야기 카페인 큰솥설렁탕 직원식당",
+      route: "중앙관 정문 진입 → 중앙 엘리베이터 또는 에스컬레이터를 이용해 지하 1층(B1)으로 내려가세요."
+    },
+    {
+      id: "j-b2b3", building: "jungang", bldgLabel: "중앙관 지하 2~3층 (B2F~B3F)",
+      name: "중앙관 지하 2~3층 — 방사선종양학과 · 병리과 · 주차장",
+      items: "[B2F] 방사선종양학과, 병리과, 자원봉사자실, 종교실, 주차관리실, 주차장 / [B3F] 주차장",
+      keywords: "중앙관 지하2층 지하3층 B2F B3F 방사선종양학과 병리과 자원봉사자실 종교실 주차관리실 주차장",
+      route: "중앙관 엘리베이터를 이용해 지하 2층(방사선종양학과·병리과) 또는 지하 3층(주차장)으로 이동하세요."
+    },
+    {
+      id: "d-1f", building: "dajeong", bldgLabel: "다정관 1층 (1F)",
+      name: "다정관 1층 — 호흡기알레르기내과 · 폐기능·알레르기검사실",
+      items: "호흡기알레르기내과, 폐기능검사실, 알레르기검사실, 폐기능알레르기검사실, 결핵상담실",
+      keywords: "다정관 1층 1F 호흡기알레르기내과 호흡기내과 알레르기내과 폐기능검사실 알레르기검사실 폐기능알레르기검사실 결핵상담실",
+      route: "중앙관 정문으로 들어가 1층 연결통로를 관통해 다정관 1층으로 이동하거나, 중앙관 건물 뒤편 보행로로 우회해 진입하세요."
+    },
+    {
+      id: "d-2f", building: "dajeong", bldgLabel: "다정관 2층 (2F)",
+      name: "다정관 2층 — 혈액종양내과 · 신장내과 · 감염내과 · 유방외과 · 다학제진료",
+      items: "혈액종양내과, 신장내과, 감염내과, 내분비내·외과(유방외과), 심장혈관흉부외과(폐·식도), 다학제통합진료실, 장기이식센터, CT실, MRI실, 유방촬영실, 일반촬영실, 초음파실, 골밀도실, 영상의학과 접수, 간호접수, 접수수납, 주사실, 교육실",
+      keywords: "다정관 2층 2F 혈액종양내과 암센터 신장내과 감염내과 내분비내외과 유방외과 갑상선 심장혈관흉부외과 폐 식도 다학제통합진료실 장기이식센터 CT실 MRI실 유방촬영실 일반촬영실 초음파실 골밀도실 영상의학과 접수수납 주사실",
+      route: "중앙관 정문 진입 → 내부 연결통로를 통해 다정관으로 이동 후 다정관 엘리베이터로 2층에 내리세요. (유방외과·혈액종양내과·폐식도외과는 다정관 2층입니다)"
+    },
+    {
+      id: "d-3f", building: "dajeong", bldgLabel: "다정관 3층 (3F)",
+      name: "다정관 3층 — 건강검진 · 내시경실 · 심장초음파 · 청력·스트레스검사",
+      items: "내시경실, 내시경준비실, 회복실, 2차 회복실, 심장초음파검사실, 심전도검사실, 동맥경화검사실, 골밀도, 유방촬영, 초음파실, 흉부X선, 폐기능검사, 청력검사실, 스트레스검사실, 채혈채뇨, 부인과, 안과, 건강상담실, 접수, 탈의실(A/B/남/여)",
+      keywords: "다정관 3층 3F 건강검진 종합검진 내시경실 내시경준비실 회복실 심장초음파 심전도 동맥경화 골밀도 유방촬영 초음파 흉부X선 폐기능 청력검사 스트레스검사 채혈채뇨 부인과 안과 건강상담실",
+      route: "중앙관 정문 진입 → 연결통로를 건너 다정관 진입 후 다정관 전용 엘리베이터로 3층에 내리세요."
     }
   ];
 
@@ -242,7 +265,6 @@
     const pathD = document.getElementById("path-dajeong");
     const banner = document.getElementById("route-banner");
 
-    // 초기화
     jRect.setAttribute("fill", "#e2e8f0"); jRect.setAttribute("stroke", "#64748b");
     jBg.setAttribute("fill", "#475569"); jTip.setAttribute("fill", "#475569");
     dRect.setAttribute("fill", "#e2e8f0"); dRect.setAttribute("stroke", "#64748b");
@@ -255,22 +277,28 @@
       jBg.setAttribute("fill", "#1d4ed8"); jTip.setAttribute("fill", "#1d4ed8");
       pathJ.setAttribute("opacity", "1");
       banner.className = "route-banner jungang";
-      banner.innerHTML = `🔵 <strong>[${item.bldgLabel}] ${item.name}</strong> : 정문으로 들어가 중앙관 내부에서 바로 이동하세요.`;
+      banner.innerHTML = `🔵 <strong>[${item.bldgLabel}]</strong> : 정문으로 들어오신 뒤 <strong>중앙관 내부</strong>에서 바로 이동하세요.`;
     } else {
       dRect.setAttribute("fill", "#ccfbf1"); dRect.setAttribute("stroke", "#0f766e");
       dBg.setAttribute("fill", "#0f766e"); dTip.setAttribute("fill", "#0f766e");
       pathD.setAttribute("opacity", "1");
       banner.className = "route-banner dajeong";
-      banner.innerHTML = `🟢 <strong>[${item.bldgLabel}] ${item.name}</strong> : 중앙관 정문 통과 → 연결통로 관통(또는 뒤편 우회) 후 다정관 이동`;
+      banner.innerHTML = `🟢 <strong>[${item.bldgLabel}]</strong> : 중앙관 정문 통과 → <strong>내부 연결통로 관통</strong>(또는 뒤편 우회) 후 <strong>다정관</strong>으로 이동하세요.`;
     }
 
-    filterLocations();
+    filterLocations(false);
   }
 
-  function render(items) {
+  function highlightKeywordText(text, q) {
+    if (!q) return text;
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark style="background:#fef08a; padding:0 2px; border-radius:3px;">$1</mark>');
+  }
+
+  function render(items, q = "") {
     const container = document.getElementById("result-list");
     if (items.length === 0) {
-      container.innerHTML = `<div class="loc-card">검색 결과가 없습니다. 중앙관 1층 안내데스크로 문의해 주세요.</div>`;
+      container.innerHTML = `<div class="loc-card">검색 결과가 없습니다. 중앙관 1층 안내데스크 또는 고객지원센터로 문의해 주세요.</div>`;
       return;
     }
     container.innerHTML = items.map(item => {
@@ -278,32 +306,48 @@
       const activeClass = selectedId === item.id ? (isJ ? "active-jungang" : "active-dajeong") : "";
       const badgeClass = isJ ? "badge-jungang" : "badge-dajeong";
       return `
-        <div class="loc-card ${activeClass}" onclick='highlightBuilding(${JSON.stringify(item)})'>
+        <div class="loc-card ${activeClass}" onclick='highlightBuilding(${JSON.stringify(item).replace(/'/g, "&#39;")})'>
           <div class="loc-top">
-            <span class="loc-name">${item.name}</span>
+            <span class="loc-name">${highlightKeywordText(item.name, q)}</span>
             <span class="badge-bldg ${badgeClass}">${item.bldgLabel}</span>
           </div>
-          <div class="loc-route"><strong>📍 이동 동선:</strong> ${item.route}</div>
-          <div class="loc-tip">💡 ${item.tip}</div>
+          <div class="loc-items">${highlightKeywordText(item.items, q)}</div>
+          <div class="loc-route"><strong>📍 이동 경로:</strong> ${item.route}</div>
         </div>
       `;
     }).join("");
   }
 
-  function filterLocations() {
-    const q = document.getElementById("search-input").value.trim().toLowerCase();
-    if (!q) { render(locations); return; }
+  function filterLocations(autoHighlight = true) {
+    const q = document.getElementById("search-input").value.trim();
+    const ql = q.toLowerCase();
+    if (!ql) {
+      render(locations, "");
+      return;
+    }
     const filtered = locations.filter(l =>
-      l.name.toLowerCase().includes(q) ||
-      l.keywords.toLowerCase().includes(q) ||
-      l.bldgLabel.toLowerCase().includes(q)
+      l.name.toLowerCase().includes(ql) ||
+      l.items.toLowerCase().includes(ql) ||
+      l.keywords.toLowerCase().includes(ql) ||
+      l.bldgLabel.toLowerCase().includes(ql)
     );
-    render(filtered);
+    render(filtered, q);
+
+    if (autoHighlight && filtered.length > 0 && selectedId !== filtered[0].id) {
+      highlightBuilding(filtered[0]);
+    }
   }
 
   function quickSearch(word) {
     document.getElementById("search-input").value = word;
-    filterLocations();
+    if (!word) {
+      selectedId = null;
+      document.getElementById("route-banner").className = "route-banner";
+      document.getElementById("route-banner").innerHTML = "아래 검색창에 진료과·검사명·시설명을 입력하거나 카드를 누르시면 이동 경로가 표시됩니다.";
+      document.getElementById("path-jungang").setAttribute("opacity", "0");
+      document.getElementById("path-dajeong").setAttribute("opacity", "0");
+    }
+    filterLocations(true);
   }
 
   render(locations);
