@@ -118,7 +118,7 @@
     <a href="https://ch.cauhs.or.kr/home/introduce/floor2dPop.do" target="_blank" class="map-link-btn">📐 원본 배치도</a>
   </div>
 
-  <input type="text" id="search-input" class="search-box" placeholder="진료과, 검사실, 편의시설 검색 (예: 사본발급, 신장내과, 채혈, CT, 은행...)" oninput="onSearch()" />
+  <input type="text" id="search-input" class="search-box" placeholder="진료과, 검사실, 용무 검색 (예: 진단서, 증명서, 의무기록 사본발급, 신장내과, 채혈...)" oninput="onSearch()" />
 
   <!-- 층 선택 탭 -->
   <div class="floor-tabs" id="floor-tabs"></div>
@@ -141,16 +141,13 @@
 </div>
 
 <script>
-  // 1. 층별 평면도 SVG 템플릿 (실제 도면 방위 및 구역 배치 반영)
   const floorMaps = {
     "J-1F": {
       bldg: "j", title: "중앙관 1층 (1F) 평면도", badge: "중앙관 · 정문 로비 (A·B·C·D·F 구역)",
       defaultRoute: "중앙관 정문(우측)으로 들어오시면 1층 로비입니다. 다정관 연결통로는 좌측(후문 위쪽)에 있습니다.",
       svg: `
         <svg viewBox="0 0 640 390" width="100%" style="display:block;">
-          <!-- 외곽 벽체 -->
           <path d="M90,35 H210 V65 H340 V45 H575 V345 H160 V265 H110 V215 H110 V65 H90 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <!-- 출입구 및 연결통로 표기 -->
           <rect x="545" y="210" width="52" height="26" rx="5" fill="#dc2626"/>
           <text x="571" y="227" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">🚪 정문</text>
           <rect x="545" y="95" width="66" height="24" rx="5" fill="#ea580c"/>
@@ -168,15 +165,14 @@
           <rect x="294" y="103" width="66" height="35" fill="#e2e8f0" stroke="#fff"/><text x="327" y="124" text-anchor="middle" font-size="10" fill="#334155">일반촬영</text>
           <rect x="175" y="150" width="35" height="45" fill="#e2e8f0" stroke="#fff"/><text x="192" y="176" text-anchor="middle" font-size="10" fill="#334155">MRI</text>
 
-          <!-- 중앙 섬 구역 (F구역 / 원무팀 / 사본발급) -->
+          <!-- 중앙 섬 구역 -->
           <rect x="220" y="165" width="38" height="35" fill="#e2e8f0" stroke="#fff"/><text x="239" y="186" text-anchor="middle" font-size="9" fill="#334155">CT처치</text>
           <rect x="258" y="155" width="46" height="45" fill="#e2e8f0" stroke="#fff"/><text x="281" y="181" text-anchor="middle" font-size="10" fill="#334155">초음파실</text>
-          <rect x="220" y="200" width="84" height="28" fill="#dbeafe" stroke="#93c5fd"/><text x="262" y="218" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="bold">원무팀</text>
+          <rect x="220" y="200" width="112" height="28" fill="#dbeafe" stroke="#93c5fd"/><text x="276" y="218" text-anchor="middle" font-size="10.5" fill="#1e3a8a" font-weight="bold">원무팀 · 접수·수납</text>
           <rect x="304" y="150" width="28" height="42" fill="#e2e8f0" stroke="#fff"/><text x="318" y="174" text-anchor="middle" font-size="9" fill="#334155">외래약국</text>
           <rect x="332" y="150" width="44" height="36" fill="#e2e8f0" stroke="#fff"/><text x="354" y="171" text-anchor="middle" font-size="9" fill="#334155">검사예약</text>
           <circle cx="342" cy="196" r="9" fill="#e11d48"/><text x="342" y="200" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">F</text>
           <text x="362" y="200" font-size="10" fill="#475569" font-weight="bold">구역</text>
-          <text x="318" y="215" font-size="10" fill="#334155" font-weight="bold">접수·수납</text>
 
           <!-- 사본발급 / 고객지원센터 / 가정간호 / 은행 -->
           <rect x="395" y="215" width="82" height="38" fill="#fef3c7" stroke="#f59e0b"/><text x="436" y="231" text-anchor="middle" font-size="9.5" fill="#92400e" font-weight="bold">의무기록사본발급</text>
@@ -184,11 +180,11 @@
           <rect x="482" y="205" width="48" height="34" fill="#e2e8f0" stroke="#fff"/><text x="506" y="225" text-anchor="middle" font-size="9" fill="#334155">가정간호</text>
           <rect x="530" y="190" width="38" height="22" fill="#e2e8f0" stroke="#fff"/><text x="549" y="205" text-anchor="middle" font-size="9" fill="#334155">은행</text>
 
-          <!-- 우측 상단: 응급의료센터 -->
+          <!-- 응급의료센터 -->
           <rect x="420" y="55" width="145" height="95" fill="#fee2e2" stroke="#fca5a5"/><text x="492" y="102" text-anchor="middle" font-size="12" fill="#991b1b" font-weight="bold">응급의료센터</text>
           <rect x="380" y="55" width="40" height="80" fill="#e2e8f0" stroke="#fff"/><text x="400" y="95" text-anchor="middle" font-size="9" fill="#334155">응급CT</text>
 
-          <!-- 하단 D구역 (좌측) -->
+          <!-- 하단 D구역 -->
           <rect x="170" y="268" width="45" height="34" fill="#e2e8f0" stroke="#fff"/><text x="192" y="288" text-anchor="middle" font-size="9" fill="#334155">류마티스</text>
           <rect x="170" y="302" width="45" height="22" fill="#e2e8f0" stroke="#fff"/><text x="192" y="316" text-anchor="middle" font-size="9" fill="#334155">가정의학</text>
           <rect x="170" y="324" width="85" height="22" fill="#e2e8f0" stroke="#fff"/><text x="212" y="339" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">정형외과</text>
@@ -207,7 +203,7 @@
           <rect x="396" y="275" width="58" height="52" fill="#e2e8f0" stroke="#fff"/><text x="425" y="304" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">소화기내과</text>
           <rect x="396" y="327" width="58" height="19" fill="#e2e8f0" stroke="#fff"/><text x="425" y="340" text-anchor="middle" font-size="7.5" fill="#334155">심장혈관검사</text>
 
-          <!-- 하단 A구역 (우측) -->
+          <!-- 하단 A구역 -->
           <rect x="462" y="275" width="105" height="71" fill="#e2e8f0" stroke="#fff"/><text x="514" y="314" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">소화기내시경센터</text>
 
           <!-- 하단 A/B/C/D 구역 라벨 -->
@@ -228,7 +224,6 @@
           <rect x="55" y="175" width="76" height="22" rx="4" fill="#0f766e"/>
           <text x="93" y="190" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">◀ 다정관 방향</text>
 
-          <!-- 상단 좌->우 -->
           <rect x="120" y="65" width="88" height="90" fill="#e2e8f0" stroke="#fff"/><text x="164" y="114" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">치과</text>
           <rect x="185" y="140" width="52" height="35" fill="#e2e8f0" stroke="#fff"/><text x="211" y="161" text-anchor="middle" font-size="9" fill="#334155">국제진료</text>
           <rect x="208" y="65" width="105" height="65" fill="#e2e8f0" stroke="#fff"/><text x="260" y="100" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">피부과</text>
@@ -241,7 +236,6 @@
           <rect x="515" y="165" width="60" height="32" fill="#e2e8f0" stroke="#fff"/><text x="545" y="185" text-anchor="middle" font-size="10" fill="#334155">심전도실</text>
           <text x="488" y="192" text-anchor="middle" font-size="9.5" fill="#1d4ed8" font-weight="bold">접수·수납</text>
 
-          <!-- 하단 좌->우 -->
           <rect x="165" y="255" width="66" height="60" fill="#e2e8f0" stroke="#fff"/><text x="198" y="284" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">산부인과</text><text x="198" y="297" text-anchor="middle" font-size="8.5" fill="#334155">부인암센터</text>
           <rect x="231" y="255" width="72" height="60" fill="#e2e8f0" stroke="#fff"/><text x="267" y="288" text-anchor="middle" font-size="10.5" fill="#334155" font-weight="bold">이비인후과</text>
           <rect x="303" y="255" width="68" height="60" fill="#e2e8f0" stroke="#fff"/><text x="337" y="288" text-anchor="middle" font-size="11" fill="#334155" font-weight="bold">안과</text>
@@ -300,18 +294,15 @@
       svg: `
         <svg viewBox="0 0 640 350" width="100%" style="display:block;">
           <path d="M70,35 H240 V115 H380 V80 H455 V62 H565 L615,130 V260 H530 V305 H440 V285 H110 V140 H70 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <!-- 좌측: 장례식장 & 주차장 -->
           <rect x="80" y="45" width="150" height="80" fill="#e2e8f0" stroke="#fff"/><text x="155" y="88" text-anchor="middle" font-size="12" fill="#334155" font-weight="bold">장례식장</text>
           <rect x="118" y="135" width="120" height="140" fill="#f1f5f9" stroke="#e2e8f0"/><text x="178" y="210" text-anchor="middle" font-size="11" fill="#64748b">지하주차장</text>
 
-          <!-- 중앙 하단: 핵의학과 / 방재센터 / 편의점 / 야간약국 / 비뇨 / 정신 -->
           <rect x="325" y="242" width="48" height="35" fill="#e2e8f0" stroke="#fff"/><text x="349" y="263" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="bold">핵의학과</text>
           <rect x="355" y="175" width="38" height="58" fill="#e2e8f0" stroke="#fff"/><text x="374" y="202" text-anchor="middle" font-size="8.5" fill="#334155">병동·야간</text><text x="374" y="213" text-anchor="middle" font-size="8.5" fill="#334155">약국</text>
           <rect x="410" y="195" width="18" height="38" fill="#e2e8f0" stroke="#fff"/><text x="419" y="218" text-anchor="middle" font-size="8" fill="#334155">편의점</text>
           <rect x="435" y="240" width="54" height="32" fill="#e2e8f0" stroke="#fff"/><text x="462" y="254" text-anchor="middle" font-size="9" fill="#334155" font-weight="bold">비뇨의학과</text><text x="462" y="266" text-anchor="middle" font-size="8" fill="#334155">쇄석기치료</text>
           <rect x="465" y="275" width="62" height="24" fill="#e2e8f0" stroke="#fff"/><text x="496" y="290" text-anchor="middle" font-size="8.5" fill="#334155" font-weight="bold">정신건강의학</text>
 
-          <!-- 우측: 은행 & 식당가 -->
           <rect x="458" y="175" width="40" height="45" fill="#dbeafe" stroke="#93c5fd"/><text x="478" y="201" text-anchor="middle" font-size="9.5" fill="#1e3a8a" font-weight="bold">우리은행</text>
           <rect x="458" y="95" width="42" height="52" fill="#e2e8f0" stroke="#fff"/><text x="479" y="124" text-anchor="middle" font-size="9" fill="#334155">직원식당</text>
           <rect x="502" y="95" width="44" height="55" fill="#fef3c7" stroke="#fde68a"/><text x="524" y="114" text-anchor="middle" font-size="8" fill="#92400e">추어탕·우동</text><text x="524" y="136" text-anchor="middle" font-size="8" fill="#92400e">던킨도너츠</text>
@@ -365,20 +356,17 @@
           <rect x="70" y="35" width="520" height="270" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
           <rect x="262" y="308" width="90" height="24" rx="5" fill="#1d4ed8"/><text x="307" y="324" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="bold">▼ 중앙관 연결 방향</text>
 
-          <!-- 상단 좌->우 -->
           <rect x="122" y="45" width="48" height="85" fill="#e2e8f0" stroke="#fff"/><text x="146" y="90" text-anchor="middle" font-size="10" fill="#334155">초음파실</text>
           <rect x="210" y="45" width="132" height="40" fill="#e2e8f0" stroke="#fff"/><text x="276" y="63" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="bold">내분비내·외과(유방외과)</text><text x="276" y="76" text-anchor="middle" font-size="9" fill="#334155">감염내과</text>
           <rect x="438" y="45" width="98" height="26" fill="#e2e8f0" stroke="#fff"/><text x="487" y="62" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">혈액종양내과</text>
           <rect x="536" y="45" width="46" height="105" fill="#e2e8f0" stroke="#fff"/><text x="559" y="100" text-anchor="middle" font-size="10" fill="#334155">주사실</text>
 
-          <!-- 중단 -->
           <rect x="242" y="122" width="32" height="45" fill="#e2e8f0" stroke="#fff"/><text x="258" y="146" text-anchor="middle" font-size="9" fill="#334155">간호접수</text>
           <rect x="355" y="132" width="40" height="32" fill="#e2e8f0" stroke="#fff"/><text x="375" y="151" text-anchor="middle" font-size="8.5" fill="#334155">유방촬영</text>
           <rect x="430" y="115" width="76" height="36" fill="#e2e8f0" stroke="#fff"/><text x="468" y="132" text-anchor="middle" font-size="9" fill="#334155" font-weight="bold">심장혈관흉부외과</text><text x="468" y="144" text-anchor="middle" font-size="8.5" fill="#334155">(폐, 식도)</text>
           <rect x="325" y="198" width="34" height="40" fill="#e2e8f0" stroke="#fff"/><text x="342" y="220" text-anchor="middle" font-size="9" fill="#334155">접수수납</text>
           <rect x="518" y="222" width="64" height="16" fill="#e2e8f0" stroke="#fff"/><text x="550" y="233" text-anchor="middle" font-size="8" fill="#334155">장기이식센터</text>
 
-          <!-- 하단 좌->우 -->
           <rect x="78" y="255" width="78" height="42" fill="#e2e8f0" stroke="#fff"/><text x="117" y="280" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">MRI실</text>
           <rect x="156" y="265" width="126" height="32" fill="#e2e8f0" stroke="#fff"/><text x="219" y="285" text-anchor="middle" font-size="10" fill="#334155" font-weight="bold">CT실</text>
           <rect x="320" y="255" width="56" height="42" fill="#e2e8f0" stroke="#fff"/><text x="348" y="280" text-anchor="middle" font-size="9" fill="#334155">골밀도실</text>
@@ -397,7 +385,6 @@
           <rect x="75" y="35" width="510" height="265" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
           <rect x="262" y="303" width="90" height="24" rx="5" fill="#1d4ed8"/><text x="307" y="319" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="bold">▼ 중앙관 연결 방향</text>
 
-          <!-- 상단 -->
           <rect x="150" y="45" width="46" height="28" fill="#e2e8f0" stroke="#fff"/><text x="173" y="63" text-anchor="middle" font-size="8.5" fill="#334155">폐기능검사</text>
           <rect x="150" y="88" width="46" height="28" fill="#e2e8f0" stroke="#fff"/><text x="173" y="105" text-anchor="middle" font-size="8.5" fill="#334155">심전도검사</text>
           <rect x="236" y="45" width="42" height="34" fill="#e2e8f0" stroke="#fff"/><text x="257" y="65" text-anchor="middle" font-size="9.5" fill="#334155">안과</text>
@@ -405,12 +392,10 @@
           <rect x="372" y="82" width="95" height="16" fill="#dbeafe" stroke="#93c5fd"/><text x="419" y="94" text-anchor="middle" font-size="9" fill="#1e3a8a" font-weight="bold">검진 접수처</text>
           <rect x="498" y="48" width="76" height="46" fill="#e2e8f0" stroke="#fff"/><text x="536" y="74" text-anchor="middle" font-size="9" fill="#334155">탈의실 A · B</text>
 
-          <!-- 중단 -->
           <rect x="166" y="135" width="42" height="58" fill="#e2e8f0" stroke="#fff"/><text x="187" y="150" text-anchor="middle" font-size="8.5" fill="#334155">청력검사</text><text x="187" y="176" text-anchor="middle" font-size="8.5" fill="#334155">심장초음파</text>
           <rect x="225" y="160" width="52" height="38" fill="#e2e8f0" stroke="#fff"/><text x="251" y="182" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="bold">채혈채뇨</text>
           <rect x="325" y="135" width="38" height="90" fill="#e2e8f0" stroke="#fff"/><text x="344" y="182" text-anchor="middle" font-size="9.5" fill="#334155">초음파실</text>
 
-          <!-- 하단 -->
           <rect x="85" y="250" width="195" height="42" fill="#e2e8f0" stroke="#fff"/><text x="182" y="275" text-anchor="middle" font-size="9" fill="#334155">부인과 · 골밀도 · 유방촬영 · 흉부X선 · 초음파</text>
           <rect x="372" y="232" width="172" height="28" fill="#e2e8f0" stroke="#fff"/><text x="458" y="250" text-anchor="middle" font-size="10.5" fill="#334155" font-weight="bold">내시경실 (다정관 3F)</text>
           <rect x="338" y="278" width="155" height="16" fill="#e2e8f0" stroke="#fff"/><text x="415" y="290" text-anchor="middle" font-size="9" fill="#334155">회복실</text>
@@ -420,73 +405,292 @@
     }
   };
 
-  // 2. 개별 진료과/시설 목록 및 도면 내 점등 좌표(x, y)
+  // 창구 구분 반영 부서 목록
   const departments = [
-    // 중앙관 1층
-    { name: "의무기록사본발급 · 영상CD", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "로비 중앙 우측", x: 436, y: 234, route: "중앙관 정문 입구로 들어오신 직후 왼편 로비 중앙 '고객지원센터·영상CD·의무기록사본발급' 창구입니다." },
-    { name: "원무팀 · 접수 · 수납", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "로비 중앙", x: 262, y: 214, route: "중앙관 정문 진입 후 로비 안쪽 중앙 원무팀 및 접수·수납 창구입니다." },
-    { name: "소화기내과", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 425, y: 300, route: "중앙관 정문 진입 후 좌측 B구역 안쪽 소화기내과 외래입니다." },
-    { name: "소화기내시경센터", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "A구역", x: 514, y: 310, route: "중앙관 정문 진입 직후 바로 좌측 A구역 소화기내시경센터입니다." },
-    { name: "순환기내과 · 내분비내과", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 374, y: 310, route: "중앙관 정문 진입 후 좌측 B구역 내분비내과·순환기내과·심장혈관흉부외과(심장) 구역입니다." },
-    { name: "심장혈관흉부외과 (심장)", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 374, y: 310, route: "심장 파트는 중앙관 1층 B구역입니다. (폐·식도 파트는 다정관 2층 위치)" },
-    { name: "외래채혈 · 채뇨실 / 주사실", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "C구역", x: 285, y: 305, route: "중앙관 정문 진입 후 좌측 통로를 따라 C구역(외래채혈/채뇨·당뇨병교육실·주사실)으로 이동하세요." },
-    { name: "정형외과 · 가정의학 · 류마티스", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "D구역", x: 205, y: 315, route: "중앙관 정문 진입 후 좌측 끝 D구역(정형외과·가정의학과·류마티스내과)입니다." },
-    { name: "영상의학과 (CT · MRI · 초음파)", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "후문/좌측 상단", x: 230, y: 125, route: "중앙관 1층 안쪽 영상의학과 구역입니다. (CT실1·2, MRI, 일반촬영, 초음파실)" },
-    { name: "외래약국 · 검사예약/설명", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "F구역", x: 342, y: 185, route: "중앙관 1층 중앙 F구역 인근 외래약국 및 검사예약·설명 창구입니다." },
-    { name: "응급의료센터 (응급실)", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "우측 상단", x: 492, y: 102, route: "중앙관 건물 우측 전용 응급실 출입구를 이용하세요." },
-    { name: "은행 (1층 출장소)", floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "정문 우측", x: 549, y: 201, route: "중앙관 정문 입구 바로 오른쪽에 위치합니다. (본 영업점 우리은행은 지하 1층)" },
+    // 중앙관 1층: 접수·수납(진단서·증명서) vs 의무기록사본발급(차트·영상CD) 명확 분리
+    {
+      name: "원무팀 · 접수 · 수납 (진단서 · 증명서)",
+      keywords: "원무팀 접수 수납 진단서 증명서 제증명 소견서 통원확인서 입퇴원확인서 영수증 계산서 세부내역서 입원수속 퇴원수속",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "로비 중앙 접수·수납", x: 295, y: 214,
+      route: "진단서·소견서·통원확인서 등 각종 증명서(제증명) 및 수납은 중앙관 1층 로비 중앙 '원무팀 · 접수·수납' 창구를 이용해 주세요."
+    },
+    {
+      name: "의무기록사본발급 · 영상CD",
+      keywords: "의무기록사본발급 의무기록 사본발급 차트복사 기록복사 영상CD CD복사 고객지원센터 회송상담",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "로비 중앙 우측", x: 436, y: 234,
+      route: "의무기록(차트) 사본발급 및 영상 CD 복사는 중앙관 정문 입구 왼편 '의무기록사본발급 · 영상CD · 고객지원센터' 창구입니다."
+    },
+    {
+      name: "소화기내과",
+      keywords: "소화기내과 위장 대장 간 췌장 담도 속쓰림 복통",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 425, y: 300,
+      route: "중앙관 정문 진입 후 좌측 B구역 안쪽 소화기내과 외래입니다."
+    },
+    {
+      name: "소화기내시경센터",
+      keywords: "소화기내시경센터 위내시경 대장내시경 내시경",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "A구역", x: 514, y: 310,
+      route: "중앙관 정문 진입 직후 바로 좌측 A구역 소화기내시경센터입니다."
+    },
+    {
+      name: "순환기내과 · 내분비내과",
+      keywords: "순환기내과 심장내과 혈압 부정맥 내분비내과 당뇨 갑상선",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 374, y: 310,
+      route: "중앙관 정문 진입 후 좌측 B구역 내분비내과·순환기내과·심장혈관흉부외과(심장) 구역입니다."
+    },
+    {
+      name: "심장혈관흉부외과 (심장)",
+      keywords: "심장혈관흉부외과 흉부외과 심장수술",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "B구역", x: 374, y: 310,
+      route: "심장 파트는 중앙관 1층 B구역입니다. (폐·식도 파트는 다정관 2층 위치)"
+    },
+    {
+      name: "외래채혈 · 채뇨실 / 주사실",
+      keywords: "외래채혈 채뇨실 피검사 혈액검사 소변검사 채혈실 주사실 당뇨병교육실 결핵상담실 입원생활안내",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "C구역", x: 285, y: 305,
+      route: "중앙관 정문 진입 후 좌측 통로를 따라 C구역(외래채혈/채뇨·당뇨병교육실·주사실)으로 이동하세요."
+    },
+    {
+      name: "정형외과 · 가정의학 · 류마티스",
+      keywords: "정형외과 관절 뼈 골절 깁스 가정의학과 류마티스내과",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "D구역", x: 205, y: 315,
+      route: "중앙관 정문 진입 후 좌측 끝 D구역(정형외과·가정의학과·류마티스내과)입니다."
+    },
+    {
+      name: "영상의학과 (CT · MRI · 초음파 · X-ray)",
+      keywords: "영상의학과 CT MRI 초음파 일반촬영 엑스레이 X-ray 투시조영",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "후문/좌측 상단", x: 230, y: 125,
+      route: "중앙관 1층 안쪽 영상의학과 구역입니다. (CT실1·2, MRI, 일반촬영, 초음파실)"
+    },
+    {
+      name: "외래약국 · 검사예약/설명",
+      keywords: "외래약국 약국 처방전 검사예약 검사설명 F구역",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "F구역", x: 342, y: 185,
+      route: "중앙관 1층 중앙 F구역 인근 외래약국 및 검사예약·설명 창구입니다."
+    },
+    {
+      name: "응급의료센터 (응급실)",
+      keywords: "응급의료센터 응급실 응급CT 음압격리실",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "우측 상단", x: 492, y: 102,
+      route: "중앙관 건물 우측 전용 응급실 출입구를 이용하세요."
+    },
+    {
+      name: "은행 (1층 출장소)",
+      keywords: "은행 ATM 현금인출기 우리은행",
+      floorKey: "J-1F", floorLabel: "중앙관 1층", zone: "정문 우측", x: 549, y: 201,
+      route: "중앙관 정문 입구 바로 오른쪽에 위치합니다. (본 영업점 우리은행은 지하 1층)"
+    },
 
     // 중앙관 2층
-    { name: "신경과 · 신경외과 · 뇌신경검사", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 중앙", x: 382, y: 145, route: "중앙관 2층 에스컬레이터/엘리베이터 하차 후 중앙 위쪽 신경외과·신경과·뇌신경계검사실입니다." },
-    { name: "재활의학과 · 척추센터 · 통증클리닉", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 중앙", x: 337, y: 120, route: "중앙관 2층 중앙 위쪽 통증클리닉·재활의학과·척추센터입니다." },
-    { name: "피부과 · 성형외과 · 치과", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 좌측", x: 230, y: 105, route: "중앙관 2층 다정관 연결통로 방향(좌측 상단)에 치과·피부과·성형외과·국제진료센터가 있습니다." },
-    { name: "산부인과 · 부인암센터", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 좌측", x: 198, y: 285, route: "중앙관 2층 하단 왼쪽 끝에 산부인과 및 부인암센터가 있습니다." },
-    { name: "이비인후과 · 안과 · 외과", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 중앙", x: 337, y: 285, route: "중앙관 2층 하단 중앙 라인을 따라 이비인후과, 안과(안과검사실), 외과가 나란히 위치합니다." },
-    { name: "소아청소년과 · 소아외과 · 소아재활", floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 우측", x: 525, y: 280, route: "중앙관 2층 하단 오른쪽 구역에 소아청소년과, 소아외과, 소아재활실, 영양교육실이 있습니다." },
+    {
+      name: "신경과 · 신경외과 · 뇌신경검사",
+      keywords: "신경과 신경외과 뇌신경계검사실 신경계검사실 두통 어지럼증 뇌졸중",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 중앙", x: 382, y: 145,
+      route: "중앙관 2층 에스컬레이터/엘리베이터 하차 후 중앙 위쪽 신경외과·신경과·뇌신경계검사실입니다."
+    },
+    {
+      name: "재활의학과 · 척추센터 · 통증클리닉",
+      keywords: "재활의학과 척추센터 통증클리닉 물리치료 허리 디스크",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 중앙", x: 337, y: 120,
+      route: "중앙관 2층 중앙 위쪽 통증클리닉·재활의학과·척추센터입니다."
+    },
+    {
+      name: "피부과 · 성형외과 · 치과",
+      keywords: "피부과 성형외과 치과 국제진료센터",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "상단 좌측", x: 230, y: 105,
+      route: "중앙관 2층 다정관 연결통로 방향(좌측 상단)에 치과·피부과·성형외과·국제진료센터가 있습니다."
+    },
+    {
+      name: "산부인과 · 부인암센터",
+      keywords: "산부인과 부인암센터 여성의학과 임신 출산",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 좌측", x: 198, y: 285,
+      route: "중앙관 2층 하단 왼쪽 끝에 산부인과 및 부인암센터가 있습니다."
+    },
+    {
+      name: "이비인후과 · 안과 · 외과",
+      keywords: "이비인후과 귀 코 목 안과 눈 시력 안과검사실 외과 로봇수술상담실",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 중앙", x: 337, y: 285,
+      route: "중앙관 2층 하단 중앙 라인을 따라 이비인후과, 안과(안과검사실), 외과가 나란히 위치합니다."
+    },
+    {
+      name: "소아청소년과 · 소아외과 · 소아재활",
+      keywords: "소아청소년과 소아과 어린이 아동 소아외과 소아재활실 영양교육실",
+      floorKey: "J-2F", floorLabel: "중앙관 2층", zone: "하단 우측", x: 525, y: 280,
+      route: "중앙관 2층 하단 오른쪽 구역에 소아청소년과, 소아외과, 소아재활실, 영양교육실이 있습니다."
+    },
 
     // 중앙관 3층
-    { name: "진단검사의학과 (3층)", floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "상단 좌측", x: 267, y: 136, route: "중앙관 엘리베이터로 3층 하차 후 좌측 상단 진단검사의학과입니다." },
-    { name: "일반검진센터", floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 좌측", x: 232, y: 285, route: "중앙관 3층 하단 좌측 일반검진센터입니다." },
-    { name: "심장·혈관부정맥센터 / 인터벤션", floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 중앙", x: 367, y: 285, route: "중앙관 3층 하단 중앙 인터벤션센터 및 심장·혈관부정맥센터입니다." },
-    { name: "인공신장센터", floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 우측", x: 510, y: 281, route: "중앙관 3층 하단 우측 인공신장센터입니다." },
-    { name: "분만실 · 신생아실 · 신생아중환자실", floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "상단 우측", x: 527, y: 130, route: "중앙관 3층 상단 우측 분만실·신생아실 및 신생아중환자실입니다." },
+    {
+      name: "진단검사의학과 (3층)",
+      keywords: "진단검사의학과 검사실 병리",
+      floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "상단 좌측", x: 267, y: 136,
+      route: "중앙관 엘리베이터로 3층 하차 후 좌측 상단 진단검사의학과입니다."
+    },
+    {
+      name: "일반검진센터",
+      keywords: "일반검진센터 건강검진 공단검진 국가검진",
+      floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 좌측", x: 232, y: 285,
+      route: "중앙관 3층 하단 좌측 일반검진센터입니다."
+    },
+    {
+      name: "심장·혈관부정맥센터 / 인터벤션",
+      keywords: "심장혈관부정맥센터 부정맥센터 인터벤션센터 혈관조영",
+      floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 중앙", x: 367, y: 285,
+      route: "중앙관 3층 하단 중앙 인터벤션센터 및 심장·혈관부정맥센터입니다."
+    },
+    {
+      name: "인공신장센터",
+      keywords: "인공신장센터 혈액투석 투석실",
+      floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "하단 우측", x: 510, y: 281,
+      route: "중앙관 3층 하단 우측 인공신장센터입니다."
+    },
+    {
+      name: "분만실 · 신생아실 · 신생아중환자실",
+      keywords: "분만실 신생아실 신생아중환자실 아기 출산",
+      floorKey: "J-3F", floorLabel: "중앙관 3층", zone: "상단 우측", x: 527, y: 130,
+      route: "중앙관 3층 상단 우측 분만실·신생아실 및 신생아중환자실입니다."
+    },
 
     // 중앙관 4~5층
-    { name: "수술실 · 외래수술실 · 수술전평가실", floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "상단 중앙", x: 272, y: 125, route: "중앙관 엘리베이터를 이용해 4층 수술실 및 보호자대기실로 이동하세요." },
-    { name: "대강의실 · 송봉홀 · 세미나실", floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "하단 좌/우", x: 519, y: 283, route: "중앙관 4층 하단 좌측에 송봉홀, 중앙에 세미나실, 우측에 대강의실이 위치합니다." },
-    { name: "하늘정원 (5층)", floorKey: "J-4F5F", floorLabel: "중앙관 5층", zone: "5층 중앙", x: 272, y: 110, route: "중앙관 엘리베이터로 5층에 내리시면 하늘정원이 있습니다." },
+    {
+      name: "수술실 · 외래수술실 · 수술전평가실",
+      keywords: "수술실 외래수술실 수술전평가실 보호자대기실 외과계중환자실",
+      floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "상단 중앙", x: 272, y: 125,
+      route: "중앙관 엘리베이터를 이용해 4층 수술실 및 보호자대기실로 이동하세요."
+    },
+    {
+      name: "대강의실 · 송봉홀 · 세미나실",
+      keywords: "대강의실 송봉홀 세미나실 강당 학회 교육",
+      floorKey: "J-4F5F", floorLabel: "중앙관 4층", zone: "하단 좌/우", x: 519, y: 283,
+      route: "중앙관 4층 하단 좌측에 송봉홀, 중앙에 세미나실, 우측에 대강의실이 위치합니다."
+    },
+    {
+      name: "하늘정원 (5층)",
+      keywords: "하늘정원 정원 옥상 휴게 임시대피장소",
+      floorKey: "J-4F5F", floorLabel: "중앙관 5층", zone: "5층 중앙", x: 272, y: 110,
+      route: "중앙관 엘리베이터로 5층에 내리시면 하늘정원이 있습니다."
+    },
 
     // 중앙관 지하 1~2층
-    { name: "비뇨의학과 · 쇄석기치료실", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 하단 우측", x: 462, y: 256, route: "중앙관 지하 1층 편의점과 우리은행 아래쪽 비뇨의학과 및 쇄석기치료실입니다." },
-    { name: "정신건강의학과", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 최하단 우측", x: 496, y: 288, route: "중앙관 지하 1층 비뇨의학과 안쪽(최하단 우측) 정신건강의학과입니다." },
-    { name: "핵의학과", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 하단 중앙", x: 349, y: 260, route: "중앙관 지하 1층 하단 중앙 핵의학과입니다." },
-    { name: "병동·야간약국 / 편의점(세븐일레븐)", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 중앙", x: 395, y: 210, route: "중앙관 지하 1층 중앙 엘리베이터 인근 병동·야간약국과 편의점입니다." },
-    { name: "우리은행 (지하 1층 지점)", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 우측", x: 478, y: 198, route: "중앙관 지하 1층 식당가 입구 옆 우리은행입니다." },
-    { name: "식당가 · 카페 (설렁탕·한식·죽·던킨)", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 우측 식당가", x: 535, y: 185, route: "중앙관 지하 1층 우측 구역에 큰솥설렁탕, 소담한식당, 죽이야기, 우동, 추어탕, 던킨, 카페가 모여 있습니다." },
-    { name: "장례식장", floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 좌측 상단", x: 155, y: 88, route: "중앙관 지하 1층 좌측 상단 장례식장입니다. (외부 전용 출입구 연결)" },
-    { name: "방사선종양학과 · 병리과", floorKey: "J-B2F", floorLabel: "중앙관 지하 2층", zone: "B2 중앙 상단", x: 380, y: 135, route: "중앙관 엘리베이터로 지하 2층(B2)에 내리시면 병리과와 방사선종양학과가 위치합니다." },
+    {
+      name: "비뇨의학과 · 쇄석기치료실",
+      keywords: "비뇨의학과 비뇨기과 전립선 요로결석 쇄석기치료실",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 하단 우측", x: 462, y: 256,
+      route: "중앙관 지하 1층 편의점과 우리은행 아래쪽 비뇨의학과 및 쇄석기치료실입니다."
+    },
+    {
+      name: "정신건강의학과",
+      keywords: "정신건강의학과 정신과 심리상담 우울 불면",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 최하단 우측", x: 496, y: 288,
+      route: "중앙관 지하 1층 비뇨의학과 안쪽(최하단 우측) 정신건강의학과입니다."
+    },
+    {
+      name: "핵의학과",
+      keywords: "핵의학과 PET-CT 뼈스캔 골스캔 동위원소",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 하단 중앙", x: 349, y: 260,
+      route: "중앙관 지하 1층 하단 중앙 핵의학과입니다."
+    },
+    {
+      name: "병동·야간약국 / 편의점(세븐일레븐)",
+      keywords: "병동약국 야간약국 편의점 세븐일레븐 의료기상사 용담 꽃집",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 중앙", x: 395, y: 210,
+      route: "중앙관 지하 1층 중앙 엘리베이터 인근 병동·야간약국과 편의점입니다."
+    },
+    {
+      name: "우리은행 (지하 1층 지점)",
+      keywords: "우리은행 은행 통장 창구",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 우측", x: 478, y: 198,
+      route: "중앙관 지하 1층 식당가 입구 옆 우리은행입니다."
+    },
+    {
+      name: "식당가 · 카페 (설렁탕·한식·죽·던킨)",
+      keywords: "식당 밥집 음식점 카페 커피 큰솥설렁탕 소담한식당 죽이야기 나라비우동 구름산추어탕 던킨도너츠 영스낵 와이커피로스터스 카페인 직원식당",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 우측 식당가", x: 535, y: 185,
+      route: "중앙관 지하 1층 우측 구역에 큰솥설렁탕, 소담한식당, 죽이야기, 우동, 추어탕, 던킨, 카페가 모여 있습니다."
+    },
+    {
+      name: "장례식장",
+      keywords: "장례식장 빈소 영안실",
+      floorKey: "J-B1F", floorLabel: "중앙관 지하 1층", zone: "B1 좌측 상단", x: 155, y: 88,
+      route: "중앙관 지하 1층 좌측 상단 장례식장입니다. (외부 전용 출입구 연결)"
+    },
+    {
+      name: "방사선종양학과 · 병리과",
+      keywords: "방사선종양학과 방사선치료 병리과 조직검사 종교실 자원봉사자실",
+      floorKey: "J-B2F", floorLabel: "중앙관 지하 2층", zone: "B2 중앙 상단", x: 380, y: 135,
+      route: "중앙관 엘리베이터로 지하 2층(B2)에 내리시면 병리과와 방사선종양학과가 위치합니다."
+    },
 
     // 다정관 1층
-    { name: "호흡기알레르기내과", floorKey: "D-1F", floorLabel: "다정관 1층", zone: "다정관 1F 중앙", x: 320, y: 165, route: "중앙관 정문 → 1층 연결통로 관통(또는 후면 우회) 후 다정관 1층 중앙 호흡기알레르기내과입니다." },
-    { name: "폐기능검사실 · 알레르기검사실", floorKey: "D-1F", floorLabel: "다정관 1층", zone: "다정관 1F 우측", x: 395, y: 165, route: "다정관 1층 호흡기알레르기내과 바로 옆 폐기능·알레르기검사실 및 결핵상담실입니다." },
+    {
+      name: "호흡기알레르기내과",
+      keywords: "호흡기알레르기내과 호흡기내과 알레르기내과 천식 기침 폐렴",
+      floorKey: "D-1F", floorLabel: "다정관 1층", zone: "다정관 1F 중앙", x: 320, y: 165,
+      route: "중앙관 정문 → 1층 연결통로 관통(또는 후면 우회) 후 다정관 1층 중앙 호흡기알레르기내과입니다."
+    },
+    {
+      name: "폐기능검사실 · 알레르기검사실",
+      keywords: "폐기능검사실 알레르기검사실 폐기능알레르기검사실 결핵상담실",
+      floorKey: "D-1F", floorLabel: "다정관 1층", zone: "다정관 1F 우측", x: 395, y: 165,
+      route: "다정관 1층 호흡기알레르기내과 바로 옆 폐기능·알레르기검사실 및 결핵상담실입니다."
+    },
 
     // 다정관 2층
-    { name: "신장내과", floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 하단", x: 513, y: 282, route: "중앙관 연결통로를 건너 다정관 2층으로 오신 뒤 오른쪽 아래 구역 신장내과·다학제통합진료실입니다." },
-    { name: "혈액종양내과 · 주사실", floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 상단", x: 487, y: 58, route: "다정관 2층 오른쪽 상단 혈액종양내과 및 전용 주사실입니다." },
-    { name: "내분비내·외과(유방외과) · 감염내과", floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 상단 중앙", x: 276, y: 65, route: "다정관 2층 상단 중앙 구역에 내분비내·외과(유방외과) 및 감염내과가 있습니다." },
-    { name: "심장혈관흉부외과 (폐 · 식도)", floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 중단", x: 468, y: 135, route: "폐·식도 흉부외과는 다정관 2층입니다. (심장 파트는 중앙관 1층 B구역)" },
-    { name: "다정관 영상의학과 (CT · MRI · 초음파)", floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 좌측/하단", x: 180, y: 275, route: "다정관 2층 하단 좌측 MRI실·CT실, 상단 좌측 초음파실, 중앙 유방촬영실이 위치합니다." },
+    {
+      name: "신장내과",
+      keywords: "신장내과 콩팥 신부전 투석 다학제통합진료실 장기이식센터",
+      floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 하단", x: 513, y: 282,
+      route: "중앙관 연결통로를 건너 다정관 2층으로 오신 뒤 오른쪽 아래 구역 신장내과·다학제통합진료실입니다."
+    },
+    {
+      name: "혈액종양내과 · 주사실",
+      keywords: "혈액종양내과 항암 암센터 혈액내과 종양내과 주사실",
+      floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 상단", x: 487, y: 58,
+      route: "다정관 2층 오른쪽 상단 혈액종양내과 및 전용 주사실입니다."
+    },
+    {
+      name: "내분비내·외과(유방외과) · 감염내과",
+      keywords: "유방외과 갑상선외과 내분비외과 감염내과 유방촬영실",
+      floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 상단 중앙", x: 276, y: 65,
+      route: "다정관 2층 상단 중앙 구역에 내분비내·외과(유방외과) 및 감염내과가 있습니다."
+    },
+    {
+      name: "심장혈관흉부외과 (폐 · 식도)",
+      keywords: "심장혈관흉부외과 폐암 식도암 흉부외과",
+      floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 우측 중단", x: 468, y: 135,
+      route: "폐·식도 흉부외과는 다정관 2층입니다. (심장 파트는 중앙관 1층 B구역)"
+    },
+    {
+      name: "다정관 영상의학과 (CT · MRI · 초음파)",
+      keywords: "다정관 CT MRI 초음파 골밀도실 일반촬영실",
+      floorKey: "D-2F", floorLabel: "다정관 2층", zone: "다정관 2F 좌측/하단", x: 180, y: 275,
+      route: "다정관 2층 하단 좌측 MRI실·CT실, 상단 좌측 초음파실, 중앙 유방촬영실이 위치합니다."
+    },
 
     // 다정관 3층
-    { name: "다정관 내시경실 · 회복실 (3층)", floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 우측 하단", x: 458, y: 246, route: "다정관 전용 엘리베이터로 3층 하차 후 오른쪽 아래 내시경실 및 회복실입니다." },
-    { name: "건강상담실 · 검진 접수 · 탈의실", floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 우측 상단", x: 440, y: 85, route: "다정관 3층 오른쪽 위 검진 접수처 및 탈의실(A·B·남·여)입니다." },
-    { name: "심장초음파 · 청력 · 폐기능 · 채혈(3층)", floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 좌측", x: 215, y: 170, route: "다정관 3층 좌측 구역에 폐기능·심전도·청력·심장초음파·채혈채뇨실이 모여 있습니다." }
+    {
+      name: "다정관 내시경실 · 회복실 (3층)",
+      keywords: "다정관 내시경실 회복실 내시경준비실",
+      floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 우측 하단", x: 458, y: 246,
+      route: "다정관 전용 엘리베이터로 3층 하차 후 오른쪽 아래 내시경실 및 회복실입니다."
+    },
+    {
+      name: "건강상담실 · 검진 접수 · 탈의실",
+      keywords: "건강상담실 검진접수 종합검진 탈의실",
+      floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 우측 상단", x: 440, y: 85,
+      route: "다정관 3층 오른쪽 위 검진 접수처 및 탈의실(A·B·남·여)입니다."
+    },
+    {
+      name: "심장초음파 · 청력 · 폐기능 · 채혈(3층)",
+      keywords: "심장초음파검사실 청력검사실 동맥경화검사실 스트레스검사실 골밀도 유방촬영",
+      floorKey: "D-3F", floorLabel: "다정관 3층", zone: "다정관 3F 좌측", x: 215, y: 170,
+      route: "다정관 3층 좌측 구역에 폐기능·심전도·청력·심장초음파·채혈채뇨실이 모여 있습니다."
+    }
   ];
 
   let currentFloor = "J-1F";
   let selectedDeptName = null;
 
-  // 탭 렌더링
   function renderTabs() {
     const tabOrder = [
       { key: "J-1F", label: "중앙관 1F", cls: "j-tab" },
@@ -504,7 +708,6 @@
     `).join("");
   }
 
-  // 층 도면 전환 및 마커 점등
   function switchFloor(floorKey, beaconInfo = null) {
     currentFloor = floorKey;
     const mapData = floorMaps[floorKey];
@@ -520,7 +723,6 @@
     if (beaconInfo) {
       const color = mapData.bldg === "j" ? "#dc2626" : "#059669";
       const layer = document.getElementById("beacon-layer");
-      // 말풍선 라벨 위치 자동 보정
       const labelY = beaconInfo.y < 55 ? beaconInfo.y + 34 : beaconInfo.y - 20;
       const boxWidth = Math.max(84, beaconInfo.name.length * 10 + 18);
       const boxX = Math.min(Math.max(10, beaconInfo.x - boxWidth / 2), 630 - boxWidth);
@@ -539,12 +741,10 @@
     renderTabs();
   }
 
-  // 부서 선택 시 해당 층 도면 열기 + 점등
   function selectDepartment(dept) {
     selectedDeptName = dept.name;
     switchFloor(dept.floorKey, dept);
     renderDeptList(getFilteredDepartments());
-    document.querySelector(".plan-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function getFilteredDepartments() {
@@ -552,6 +752,7 @@
     if (!q) return departments;
     return departments.filter(d =>
       d.name.toLowerCase().includes(q) ||
+      (d.keywords && d.keywords.toLowerCase().includes(q)) ||
       d.floorLabel.toLowerCase().includes(q) ||
       d.zone.toLowerCase().includes(q) ||
       d.route.toLowerCase().includes(q)
